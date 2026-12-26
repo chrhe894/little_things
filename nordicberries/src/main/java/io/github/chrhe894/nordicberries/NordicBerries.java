@@ -1,5 +1,8 @@
 package io.github.chrhe894.nordicberries;
 
+import io.github.chrhe894.nordicberries.registry.ModBlocks;
+import io.github.chrhe894.nordicberries.registry.ModCreativeTabs;
+import io.github.chrhe894.nordicberries.registry.ModItems;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -11,6 +14,10 @@ public class NordicBerries implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		// Blocks must be registered before the items that reference them.
+		ModBlocks.init();
+		ModItems.init();
+		ModCreativeTabs.init();
 		LOGGER.info("Nordic Berries loaded");
 	}
 

@@ -9,6 +9,15 @@ base {
 loom {
 	splitEnvironmentSourceSets()
 
+	runs {
+		client {
+			// Set by run.sh (-PquickPlayWorld=<folder>) to open a saved world directly.
+			if (project.hasProperty('quickPlayWorld')) {
+				programArgs '--quickPlaySingleplayer', project.property('quickPlayWorld')
+			}
+		}
+	}
+
 	mods {
 		"nordicberries" {
 			sourceSet sourceSets.main

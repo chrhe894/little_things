@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "nordicberries:block/lingonberry_bush_stage3"
+  }
+}
