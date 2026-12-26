@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:block_interact",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "nordicberries:blueberry_bush",
+            "state": { "age": "3" }
+          },
+          "modifier": { "type": "minecraft:set_count", "count": 1 },
+          "name": "nordicberries:blueberries"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": { "type": "minecraft:uniform", "min": 1, "max": 2 }
+          },
+          "name": "nordicberries:blueberries"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "nordicberries:harvest/blueberry_bush"
+}
