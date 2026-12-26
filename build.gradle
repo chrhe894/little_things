@@ -1,0 +1,2 @@
+// Intentionally empty. Each mod is a subproject with its own build.gradle.
+// Shared version settings live in gradle.properties.

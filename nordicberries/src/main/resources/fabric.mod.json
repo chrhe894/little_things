@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "nordicberries",
+	"version": "${version}",
+	"name": "Nordic Berries",
+	"description": "Adds blueberries and lingonberries to Minecraft.",
+	"authors": [
+		"Christer Hellberg"
+	],
+	"contact": {
+		"sources": "https://github.com/chrhe894/little_things"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.chrhe894.nordicberries.NordicBerries"
+		],
+		"client": [
+			"io.github.chrhe894.nordicberries.client.NordicBerriesClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
