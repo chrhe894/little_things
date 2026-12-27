@@ -45,6 +45,7 @@ Run from the repository root.
 | Build all mods | `./gradlew build` |
 | Start the dev client | `./run.sh` (Nordic Berries) or `./run.sh quietpets` |
 | Regenerate placeholder textures | `node tools/generate_textures.js` |
+| Regenerate placeholder mod icons | `node tools/generate_icons.js` |
 
 `run.sh` opens a world named `test_world` directly if it exists in `<mod>/run/saves/`. The dev client uses an offline test account named `DevPlayer`, not a real Minecraft account. The fixed name keeps your player ID, and so your pets, the same between runs.
 

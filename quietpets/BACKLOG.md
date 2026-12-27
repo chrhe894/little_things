@@ -4,7 +4,7 @@ Milestones approved by the product owner.
 
 1. **Skeleton.** Add the `quietpets` subproject, client-only entrypoint, empty mod launches. Done.
 2. **Sound filtering.** Identify ambient cat and wolf sounds and suppress them for the local player. Test with a hard-coded mute first. Done.
-3. **Targeting and keybind.** Rebindable key (default G), look at the nearest tamed cat or wolf, toggle its mute, show status. Done.
+3. **Targeting and keybind.** Rebindable key (default H), look at the nearest tamed cat or wolf, toggle its mute, show status. Done.
 4. **Mute storage.** Per pet mute state saved in a client config file, kept across restarts. Done.
 5. **Global switches.** "All cats" and "all wolves" switches, changed by a client command and in the config file. Done.
 6. **Multiplayer test.** Verify on a dedicated server that other players are unaffected. Deferred by the product owner, to be done later.
@@ -13,10 +13,9 @@ Milestones approved by the product owner.
 
 Not approved.
 
-- Shift+G toggles the whole species of the pet under the crosshair, so many pets can be muted without typing a command.
+- Shift+H toggles the whole species of the pet under the crosshair, so many pets can be muted without typing a command.
 - Remove UUIDs of pets that no longer exist from the config file.
 - Optional per-sound choices, for example keeping the wolf whine audible.
-- Mod icon.
 
 ## Research findings (Minecraft 26.4.1 sources and Fabric API 0.170.1)
 
@@ -56,7 +55,7 @@ Consequence: the client has to match each sound to a pet by position. There is n
 
 ### Keybind, targeting, command
 
-- `fabric-key-mapping-api-v1` provides `KeyMappingHelper` for a rebindable key (default G).
+- `fabric-key-mapping-api-v1` provides `KeyMappingHelper` for a rebindable key (default H).
 - Targeting: `Minecraft.crosshairPickEntity` is the entity under the crosshair, limited to normal interaction range (about 3 blocks in survival, 5 in creative). A longer range would need a custom ray cast (`ProjectileUtil.getEntityHitResult` exists).
 - `fabric-command-api-v2` provides client-side commands for `/quietpets cats mute|unmute`.
 

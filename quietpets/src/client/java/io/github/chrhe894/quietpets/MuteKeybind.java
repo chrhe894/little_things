@@ -15,7 +15,7 @@ import net.minecraft.world.entity.animal.wolf.Wolf;
 /** The rebindable key (default G) that toggles mute on the pet under the crosshair. */
 public final class MuteKeybind {
 	private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(QuietPetsClient.MOD_ID, "pets"));
-	private static final KeyMapping TOGGLE_MUTE = new KeyMapping("key.quietpets.toggle_mute", InputConstants.KEY_G, CATEGORY);
+	private static final KeyMapping TOGGLE_MUTE = new KeyMapping("key.quietpets.toggle_mute", InputConstants.KEY_H, CATEGORY);
 
 	private MuteKeybind() {
 	}

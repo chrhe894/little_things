@@ -11,6 +11,7 @@
 		"sources": "https://github.com/chrhe894/little_things"
 	},
 	"license": "MIT",
+	"icon": "assets/nordicberries/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [

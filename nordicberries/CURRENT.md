@@ -2,7 +2,7 @@
 
 ## Focus
 
-Milestones 0 to 5 are done and tested. Milestone 6 (polish) is the only planned work left.
+Milestones 0 to 6 are done. Milestone 6 (mod icon) is built and waiting for the product owner to check it in Mod Menu or the mod list.
 
 ## Milestones
 
@@ -14,7 +14,7 @@ Milestones 0 to 5 are done and tested. Milestone 6 (polish) is the only planned 
 | 3 | Dyes | Done, tested |
 | 4 | Soups | Done, tested |
 | 5 | World generation | Done, tested |
-| 6 | Polish (mod icon) | Not started, see [BACKLOG.md](BACKLOG.md) |
+| 6 | Polish (mod icon) | Built, not checked in game |
 
 ## Approved decisions
 

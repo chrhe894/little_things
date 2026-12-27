@@ -4,7 +4,7 @@
 Allow players to locally mute annoying sounds from tamed cats and wolves, their own or other players', without affecting other players.
 
 ## Interaction
-- Add a configurable keyboard shortcut (default: G).
+- Add a configurable keyboard shortcut (default: H).
 - When the player looks at a nearby tamed cat or wolf and presses the shortcut, toggle its mute on or off.
 - Show the new mute status (for example in the action bar).
 - Any tamed cat or wolf can be muted, including pets owned by other players. Muting is local to the player who does it.
@@ -48,4 +48,4 @@ Proposals only, not approved requirements. Planned work is in [BACKLOG.md](BACKL
 - Use a plain key toggle instead of a menu: look at the pet, press the key, show "Muted" or "Unmuted" in the action bar.
 - Optional global switches for "all my cats" and "all my wolves".
 - Keep hurt and death sounds audible so the player still hears when a pet is in danger.
-- Shift+G to toggle a whole species from the crosshair.
+- Shift+H to toggle a whole species from the crosshair.
