@@ -14,3 +14,4 @@ rootProject.name = 'little_things'
 // One subproject per mod.
 include 'nordicberries'
 include 'quietpets'
+include 'potionbag'

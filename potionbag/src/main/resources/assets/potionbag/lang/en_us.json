@@ -1,0 +1,5 @@
+{
+  "item.potionbag.potion_bag": "Potion Bag",
+  "item.potionbag.potion_bag.summary": "%s potions in %s of %s slots",
+  "item.potionbag.potion_bag.slot": "%sx %s"
+}

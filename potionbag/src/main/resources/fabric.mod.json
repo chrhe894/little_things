@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "potionbag",
+	"version": "${version}",
+	"name": "Potion Bag",
+	"description": "A leather doctor's bag that carries 16 kinds of potions, 16 of each, with keys for quick drinking and throwing.",
+	"authors": [
+		"Christer Hellberg"
+	],
+	"contact": {
+		"sources": "https://github.com/chrhe894/little_things"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.chrhe894.potionbag.PotionBag"
+		],
+		"client": [
+			"io.github.chrhe894.potionbag.client.PotionBagClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

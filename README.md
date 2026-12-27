@@ -10,6 +10,7 @@ All code is written and maintained with AI assistance. The product owner approve
 |---|---|---|---|
 | [`nordicberries/`](nordicberries/README.md) | Nordic Berries: blueberries, lingonberries, dyes, soups, world generation | Server and client | Feature complete, tested |
 | [`quietpets/`](quietpets/README.md) | Quiet Pets: locally mute noisy tamed cats and wolves | Client only | Feature complete, multiplayer test deferred |
+| [`potionbag/`](potionbag/README.md) | Potion Bag: leather bag with 16 potion slots, quick drink and quick throw | Server and client | In development (milestones 0 and 1 built) |
 
 ## Documentation convention
 
@@ -43,7 +44,7 @@ Run from the repository root.
 | Task | Command |
 |---|---|
 | Build all mods | `./gradlew build` |
-| Start the dev client | `./run.sh` (Nordic Berries) or `./run.sh quietpets` |
+| Start the dev client | `./run.sh` (Nordic Berries), `./run.sh quietpets` or `./run.sh potionbag` |
 | Regenerate placeholder textures | `node tools/generate_textures.js` |
 | Regenerate placeholder mod icons | `node tools/generate_icons.js` |
 
@@ -66,6 +67,7 @@ little_things/
   ideas/                                             rough ideas for future mods
   nordicberries/                                     mod
   quietpets/                                         mod
+  potionbag/                                         mod
 ```
 
 A mod is added to the build by listing it in `settings.gradle` with `include '<folder>'`.

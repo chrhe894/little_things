@@ -188,3 +188,49 @@ const SOUPS = {
 for (const [name, [soup, berry]] of Object.entries(SOUPS)) {
 	write(`item/${name}.png`, soupItemImage(soup, berry));
 }
+
+// ---- Potion Bag (potionbag mod) ----------------------------------------------
+
+/** A leather doctor's bag: rounded body, gold top frame with a clasp, small handle. */
+function potionBagImage() {
+	const img = blank();
+	const LEATHER = [122, 78, 44], LEATHER_L = [152, 102, 60], LEATHER_D = [84, 52, 30], STITCH = [186, 142, 96];
+	const GOLD = [238, 190, 56], GOLD_L = [255, 230, 120], GOLD_D = [168, 120, 24], CLASP = [60, 40, 20];
+
+	// Handle: a small arch over the frame.
+	for (const [x, y] of [[6, 1], [7, 1], [8, 1], [9, 1], [5, 2], [10, 2], [5, 3], [10, 3]]) set(img, x, y, LEATHER_D);
+	for (const [x, y] of [[6, 2], [7, 2], [8, 2], [9, 2]]) set(img, x, y, LEATHER);
+
+	// Body, widest in the middle, with a lighter left side and darker right side.
+	const body = { 6: [2, 13], 7: [1, 14], 8: [1, 14], 9: [1, 14], 10: [1, 14], 11: [1, 14], 12: [2, 13], 13: [3, 12] };
+	for (const [yy, [x0, x1]] of Object.entries(body)) {
+		const y = Number(yy);
+		for (let x = x0; x <= x1; x++) {
+			let c = LEATHER;
+			if (x <= x0 + 1) c = LEATHER_L;
+			if (x >= x1 - 1) c = LEATHER_D;
+			if (y === 13) c = LEATHER_D;
+			set(img, x, y, c);
+		}
+	}
+	// Stitching along the bottom curve.
+	for (const x of [4, 6, 8, 10]) set(img, x, 12, STITCH);
+
+	// Gold top frame with a clasp in the middle.
+	for (let x = 2; x <= 13; x++) {
+		set(img, x, 4, x < 8 ? GOLD_L : GOLD);
+		set(img, x, 5, x < 8 ? GOLD : GOLD_D);
+	}
+	set(img, 7, 5, CLASP);
+	set(img, 8, 5, CLASP);
+	set(img, 7, 6, GOLD);
+	set(img, 8, 6, GOLD_D);
+	return img;
+}
+
+{
+	const file = path.join(__dirname, '..', 'potionbag', 'src', 'main', 'resources', 'assets', 'potionbag', 'textures', 'item', 'potion_bag.png');
+	fs.mkdirSync(path.dirname(file), { recursive: true });
+	fs.writeFileSync(file, encodePng(potionBagImage()));
+	console.log('wrote', path.relative(process.cwd(), file));
+}
