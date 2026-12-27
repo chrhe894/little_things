@@ -2,6 +2,7 @@ package io.github.chrhe894.potionbag.component;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
@@ -11,7 +12,9 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipProvider;
 
@@ -53,6 +56,95 @@ public final class PotionBagContents implements TooltipProvider {
 		return DataResult.success(new PotionBagContents(slots));
 	}
 
+	/** Result of {@link #tryInsert}: the new contents and how many potions of the stack were taken. */
+	public record InsertResult(PotionBagContents contents, int inserted) {
+	}
+
+	/** Result of {@link #removeOne}: the new contents and the single potion that was taken out. */
+	public record Removal(PotionBagContents contents, ItemStack potion) {
+	}
+
+	/**
+	 * One potion of this slot as a normal, valid item stack (count 1).
+	 * {@link ItemStackTemplate#create()} must not be used on a slot directly: it refuses a count above the item's
+	 * stack size, and potions stack to 1, so it would return an empty stack for any slot with 2 or more potions.
+	 */
+	public static ItemStack potionOf(ItemStackTemplate slot) {
+		return slot.withCount(1).create();
+	}
+
+	/**
+	 * The potion with the slot's count, for drawing the slot and its count in the screen only. Such a stack is larger
+	 * than a potion stack may be, so it is never stored, sent or given to the player.
+	 */
+	public static ItemStack displayStack(ItemStackTemplate slot) {
+		ItemStack stack = potionOf(slot);
+		if (!stack.isEmpty()) {
+			stack.setCount(slot.count());
+		}
+		return stack;
+	}
+
+	/** True for drinkable, splash and lingering potions (all are {@link PotionItem}). Tipped arrows are not accepted. */
+	public static boolean isAcceptedPotion(ItemStack stack) {
+		return !stack.isEmpty() && stack.getItem() instanceof PotionItem;
+	}
+
+	/**
+	 * Adds as many potions of the stack as fit. Potions go first into an existing slot with an identical potion
+	 * that is not full, and then into a new slot if there are fewer than {@value #MAX_SLOTS}.
+	 * The stack itself is not changed. The caller removes {@code inserted} potions from it.
+	 */
+	public InsertResult tryInsert(ItemStack potion) {
+		if (!isAcceptedPotion(potion)) {
+			return new InsertResult(this, 0);
+		}
+
+		List<ItemStackTemplate> updated = new ArrayList<>(this.slots);
+		int remaining = potion.getCount();
+		int inserted = 0;
+
+		for (int i = 0; i < updated.size() && remaining > 0; i++) {
+			ItemStackTemplate slot = updated.get(i);
+			if (slot.count() < MAX_PER_SLOT && ItemStack.isSameItemSameComponents(potionOf(slot), potion)) {
+				int add = Math.min(remaining, MAX_PER_SLOT - slot.count());
+				updated.set(i, slot.withCount(slot.count() + add));
+				remaining -= add;
+				inserted += add;
+			}
+		}
+		while (remaining > 0 && updated.size() < MAX_SLOTS) {
+			int add = Math.min(remaining, MAX_PER_SLOT);
+			updated.add(ItemStackTemplate.fromNonEmptyStack(potion, add));
+			remaining -= add;
+			inserted += add;
+		}
+
+		return inserted == 0 ? new InsertResult(this, 0) : new InsertResult(new PotionBagContents(updated), inserted);
+	}
+
+	/** Takes one potion out of the last slot, or returns null if the bag is empty. */
+	public Removal removeOne() {
+		return this.removeOneAt(this.slots.size() - 1);
+	}
+
+	/** Takes one potion out of the given slot, or returns null if there is no such slot. */
+	public Removal removeOneAt(int index) {
+		if (index < 0 || index >= this.slots.size()) {
+			return null;
+		}
+		ItemStackTemplate slot = this.slots.get(index);
+		ItemStack potion = potionOf(slot);
+
+		List<ItemStackTemplate> updated = new ArrayList<>(this.slots);
+		if (slot.count() <= 1) {
+			updated.remove(index);
+		} else {
+			updated.set(index, slot.withCount(slot.count() - 1));
+		}
+		return new Removal(new PotionBagContents(updated), potion);
+	}
+
 	/** The slots in order. The first entry is the first slot. */
 	public List<ItemStackTemplate> slots() {
 		return this.slots;
@@ -80,7 +172,7 @@ public final class PotionBagContents implements TooltipProvider {
 	public void addToTooltip(Item.TooltipContext context, Consumer<Component> consumer, TooltipFlag flag, DataComponentGetter components) {
 		consumer.accept(Component.translatable("item.potionbag.potion_bag.summary", this.potionCount(), this.slotCount(), MAX_SLOTS).withStyle(ChatFormatting.GRAY));
 		for (ItemStackTemplate slot : this.slots) {
-			consumer.accept(Component.translatable("item.potionbag.potion_bag.slot", slot.count(), slot.create().getHoverName()).withStyle(ChatFormatting.DARK_GRAY));
+			consumer.accept(Component.translatable("item.potionbag.potion_bag.slot", slot.count(), potionOf(slot).getHoverName()).withStyle(ChatFormatting.DARK_GRAY));
 		}
 	}
 

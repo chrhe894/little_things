@@ -10,7 +10,7 @@ All code is written and maintained with AI assistance. The product owner approve
 |---|---|---|---|
 | [`nordicberries/`](nordicberries/README.md) | Nordic Berries: blueberries, lingonberries, dyes, soups, world generation | Server and client | Feature complete, tested |
 | [`quietpets/`](quietpets/README.md) | Quiet Pets: locally mute noisy tamed cats and wolves | Client only | Feature complete, multiplayer test deferred |
-| [`potionbag/`](potionbag/README.md) | Potion Bag: leather bag with 16 potion slots, quick drink and quick throw | Server and client | In development (milestones 0 and 1 built) |
+| [`potionbag/`](potionbag/README.md) | Potion Bag: leather bag with 16 potion slots, quick drink and quick throw | Server and client | In development (inventory clicks and 16-slot screen built, quick keys next) |
 
 ## Documentation convention
 
@@ -47,6 +47,7 @@ Run from the repository root.
 | Start the dev client | `./run.sh` (Nordic Berries), `./run.sh quietpets` or `./run.sh potionbag` |
 | Regenerate placeholder textures | `node tools/generate_textures.js` |
 | Regenerate placeholder mod icons | `node tools/generate_icons.js` |
+| Regenerate the Potion Bag screen texture | `node tools/generate_gui.js` |
 
 `run.sh` opens a world named `test_world` directly if it exists in `<mod>/run/saves/`. The dev client uses an offline test account named `DevPlayer`, not a real Minecraft account. The fixed name keeps your player ID, and so your pets, the same between runs.
 

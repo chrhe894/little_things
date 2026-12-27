@@ -2,17 +2,17 @@
 
 ## Focus
 
-Milestones 0 and 1 are built. Waiting for the product owner to test them.
+Milestone 2 is done and tested. The 16-slot screen (Milestone 4) is built ahead of the quick drink keys (Milestone 3), because the keys use the first slot and the screen is how the player chooses it.
 
 ## Status
 
 | # | Milestone | Status |
 |---|---|---|
-| 0 | Skeleton: subproject, empty mod launches | Built, not tested |
-| 1 | Item, storage component, recipe, creative tab, placeholder texture | Built, not tested |
-| 2 | Insert and take out potions by clicking in the inventory | Not started |
-| 3 | Quick drink and quick throw (keys V and B, shared 3 second cooldown) | Not started |
-| 4 | 16-slot screen for rearranging | Not started |
+| 0 | Skeleton: subproject, empty mod launches | Done, tested |
+| 1 | Item, storage component, recipe, creative tab, placeholder texture | Done, tested |
+| 2 | Insert and take out potions by clicking in the inventory | Done, tested |
+| 3 | Quick drink and quick throw (keys V and B, shared 3 second cooldown) | Not started, next |
+| 4 | 16-slot screen for rearranging | Built, not tested (built before Milestone 3) |
 | 5 | Tooltip grid and polish (translations, icon, balance review) | Not started |
 | 6 | Multiplayer test and balance | Deferred until requested |
 
@@ -27,6 +27,11 @@ Milestones 0 and 1 are built. Waiting for the product owner to test them.
 7. Recipe: 5 leather and 3 gold ingots.
 8. The 16-slot screen (Milestone 4) is included.
 9. The mod needs both client and server.
+10. Until the 16-slot screen exists, potions are taken out of the **last** slot, so the first slot (used by quick drink) stays stable. This is my choice, tell me if you want something else.
+11. Tipped arrows are not accepted. Drinkable, splash and lingering potions are.
+12. Milestone 4 is done before Milestone 3, so the player can arrange the first slot first.
+13. The screen opens with a right-click while holding the bag (main hand or offhand).
+14. The grid works like a chest with a "held pile" on the cursor: left-click picks up a whole pile, right-click picks up one potion, the mouse wheel over a pile moves one potion at a time, shift-click moves one potion into the inventory. Decided with the product owner. The wheel works only inside the bag screen.
 
 ## Technical notes
 
@@ -34,21 +39,40 @@ Milestones 0 and 1 are built. Waiting for the product owner to test them.
 - The tooltip comes from the component (`TooltipProvider`, registered with Fabric API's `ItemComponentTooltipProviderRegistry`), since the item method for tooltips is deprecated in 26.4.1.
 - The creative tab entry is in Food & Drinks.
 
-## How to test Milestones 0 and 1
+## Tested so far
 
-1. Run `./run.sh potionbag` and open a creative world.
-2. The mod list should show Potion Bag. The log (`potionbag/run/logs/debug.log`) shows "Potion Bag loaded".
-3. Find the Potion Bag at the end of the Food & Drinks tab. Look at the icon: a brown leather bag with a gold top.
-4. Hold it: the tooltip says "0 potions in 0 of 16 slots".
-5. Crafting: place 3 gold ingots across the top row and 5 leather around the edge of the rest (the centre empty). The Potion Bag should appear as the result.
-6. Give yourself a filled bag (the command syntax is untested, tell me if it is rejected):
+- Milestones 0 and 1: the bag item, crafting and the stored contents work. A bag can be given with a command (the length limit for chat is 256 characters, so the short form is needed):
 
-   `/give @s potionbag:potion_bag[potionbag:contents=[{id:"minecraft:potion",count:5,components:{"minecraft:potion_contents":{potion:"minecraft:healing"}}},{id:"minecraft:splash_potion",count:3,components:{"minecraft:potion_contents":{potion:"minecraft:swiftness"}}}]]`
+  `/give @s potionbag:potion_bag[potionbag:contents=[{id:potion,count:5,components:{potion_contents:{potion:healing}}},{id:splash_potion,count:3,components:{potion_contents:{potion:swiftness}}}]]`
 
-   The tooltip should list "8 potions in 2 of 16 slots", then "5x Potion of Healing" and "3x Splash Potion of Swiftness".
-7. A count above 16 in one slot, or more than 16 slots, must be rejected by the command or when loading.
-8. Save and reload the world with the filled bag in the inventory, and check the contents are still there.
+## Technical notes for the screen
+
+- The menu (`PotionBagMenu`) only contains the player's inventory. The 16 bag cells are drawn by the screen and changed with small packets (`BagActionPayload`: left click, right click, wheel up, wheel down, quick take, each with a cell number). The server does every change and sends the result back (`BagContentsPayload`: contents and the held pile). This avoids real stacks of 16 potions, which vanilla slots cannot hold.
+- The pile rules (pick up, put down, merge, swap, take one, place one) are in `BagPiles`, a small class without any game or screen code.
+- The held pile exists only while the screen is open. When the screen closes it goes back into the bag, and whatever does not fit goes to the inventory or is dropped.
+- The bag keeps its piles in a compact list. Putting a pile on an empty cell places it after the last pile, not exactly on that cell. To move a pile to the first slot, pick it up and left-click the first pile: they swap.
+- The bag is found through the inventory slot it was opened from. That slot is locked while the screen is open. The screen closes if the slot no longer holds a bag.
+- `ItemStackTemplate.create()` refuses counts above the item's stack size (potions: 1) and returns an empty stack with a warning. Always use `PotionBagContents.potionOf(slot)` (one potion) or `displayStack(slot)` (screen only, count set in memory) instead of calling `create()` on a slot. This was the cause of potions "disappearing" and missing counts when a slot held 2 or more potions.
+- The texture `textures/gui/potion_bag.png` is generated by `tools/generate_gui.js`.
+
+## How to test Milestone 4
+
+Start with `./run.sh potionbag` in a creative world. Get a bag with several kinds of potions, some with more than one potion (the `/give` command above, or fill it by clicking). If the game does not start, or crashes when you right-click the bag, send me the log: screen registration is the part I am least sure of.
+
+1. Hold the bag and right-click. The Potion Bag screen opens with a 4 by 4 grid above your inventory. Piles show the potion and a count. The first slot has a thin gold line under it. Hover a pile for the tooltip.
+2. **Pick up a pile:** left-click a pile. The whole pile hangs on your cursor with its count, and the cell is empty.
+3. **Put it down:** left-click an empty cell. The pile goes back (after the last pile, see the note above).
+4. **Merge:** pick up a pile and left-click a pile of the same potion. They merge up to 16, and the rest stays on the cursor.
+5. **Swap:** pick up a pile and left-click a pile of a different potion. They swap places. Use this to put a pile first.
+6. **One at a time:** right-click a pile to pick up one potion. With a pile on the cursor, right-click a pile of the same kind (or an empty cell) to put one down.
+7. **Mouse wheel:** with the mouse over a pile, scroll up to take one potion into the held pile, and scroll down to put one potion down. Scrolling over your inventory or outside the grid does nothing special.
+8. **Shift-click** a pile: one potion goes straight into your inventory (not possible while holding a pile).
+9. Pick up a potion from your inventory and left-click a bag cell: it joins the matching pile or starts a new one. Shift-click a potion in your inventory: it goes into the bag.
+10. Close the screen (Esc) **while holding a pile**: the potions must go back into the bag. Check the count in the tooltip. Try it with the bag full of other piles, so some potions have to go to the inventory, and check nothing disappears.
+11. Try to pick up or move the bag itself while the screen is open: it should not move. Try the mouse wheel on the hotbar while the screen is open: the screen keeps working.
+12. Try the bag in your offhand (press F, then right-click).
+13. Check the log (`potionbag/run/logs/latest.log`) for errors.
 
 ## Next step
 
-Test Milestones 0 and 1, then start Milestone 2.
+Test Milestone 4, then Milestone 3 (quick drink and quick throw).

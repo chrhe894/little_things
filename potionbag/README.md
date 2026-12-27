@@ -14,7 +14,7 @@ The full idea, the research and the reasoning are in [`../ideas/potion_bag.md`](
 - Drink and throw share one cooldown of 3 seconds.
 - If the first slot does not hold a suitable potion, the next slot that does is used.
 - The keys work when the bag is anywhere in the inventory, hotbar or offhand.
-- A 16-slot screen for moving potions in and out and rearranging them, so the player chooses the first slot.
+- A 16-slot screen that works like a chest: left-click picks up a whole pile, right-click one potion, the mouse wheel over a pile moves one potion at a time (only inside the screen), shift-click moves one potion into the inventory. This is how the player chooses the first slot.
 - Recipe: 5 leather and 3 gold ingots.
 
 ```
