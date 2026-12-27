@@ -132,6 +132,29 @@ function berryItemImage(berry) {
 	return img;
 }
 
+/** Bowl of soup seen from slightly above, with a few berries floating on top. */
+function soupItemImage(soup, berry) {
+	const img = blank();
+	const RIM = [150, 104, 60], BOWL = [112, 76, 42], BOWL_DARK = [84, 56, 30];
+	const surface = { 5: [5, 10], 6: [4, 11], 7: [4, 11], 8: [5, 10] };
+	for (const [y, [x0, x1]] of Object.entries(surface)) {
+		for (let x = x0; x <= x1; x++) set(img, x, Number(y), soup);
+		set(img, x0 - 1, Number(y), RIM);
+		set(img, x1 + 1, Number(y), RIM);
+	}
+	for (let x = 5; x <= 10; x++) { set(img, x, 4, RIM); set(img, x, 9, RIM); }
+	const body = { 10: [3, 12], 11: [4, 11], 12: [5, 10], 13: [6, 9] };
+	for (const [y, [x0, x1]] of Object.entries(body)) {
+		for (let x = x0; x <= x1; x++) set(img, x, Number(y), x > 8 ? BOWL_DARK : BOWL);
+	}
+	for (let x = 3; x <= 12; x++) set(img, x, 9, x === 3 || x === 12 ? RIM : BOWL);
+	for (const [x, y] of [[6, 6], [9, 6], [7, 7]]) {
+		set(img, x, y, berry.base);
+		set(img, x, y - 1, berry.light);
+	}
+	return img;
+}
+
 // ---- Output ----------------------------------------------------------------
 
 const BERRIES = {
@@ -153,4 +176,15 @@ for (const [name, berry] of Object.entries(BERRIES)) {
 	const stages = [[6, 3, 0], [10, 5, 0], [13, 6, 4], [14, 7, 9]];
 	stages.forEach(([h, w, n], i) => write(`block/${name}_bush_stage${i}.png`, bushImage(1000 + i, h, w, n, berry)));
 	write(`item/${name.replace(/y$/, 'ie')}s.png`, berryItemImage(berry));
+}
+
+// Soups: [soup color, berry]. The sweet berry soup uses vanilla-like sweet berry colors.
+const SWEET = { base: [196, 56, 56], shade: [140, 36, 36], light: [240, 130, 110] };
+const SOUPS = {
+	blueberry_soup: [[72, 70, 150], BERRIES.blueberry],
+	lingonberry_soup: [[170, 40, 60], BERRIES.lingonberry],
+	sweet_berry_soup: [[200, 90, 80], SWEET],
+};
+for (const [name, [soup, berry]] of Object.entries(SOUPS)) {
+	write(`item/${name}.png`, soupItemImage(soup, berry));
 }

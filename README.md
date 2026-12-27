@@ -1,43 +1,70 @@
-I want to create a Minecraft Java Edition mod called Nordic Berries.
+# little_things
 
-I am an experienced programmer, but I have decided to use AI-assisted development exclusively. You are responsible for implementing and maintaining all source code. I will act as product owner and approve requirements and design decisions.
+A collection of small Minecraft Java Edition mods for Fabric. Each mod is an independent Gradle subproject with its own mod ID, version and jar, so players can install only the ones they want.
 
-TECHNOLOGY:
-- Minecraft Java Edition 26.4.1 (initial target).
-- Fabric Loader and Fabric API.
-- Java version compatible with this Minecraft release.
-- Gradle and Fabric Loom.
-- Git for version control.
-- Kiro as the development environment.
+All code is written and maintained with AI assistance. The product owner approves requirements and design decisions.
 
-PRODUCT VISION:
-Nordic Berries adds blueberries and lingonberries to Minecraft.
+## Mods
 
-Planned features:
-1. Blueberry bushes and harvestable blueberries.
-2. Lingonberry bushes and harvestable lingonberries.
-3. Blueberries provide food and blue dye.
-4. Lingonberries provide food and red dye.
-5. Berry-based soup recipes.
-6. Natural generation in suitable Nordic-inspired biomes.ite Java code manually.
-- Generate and maintain all implementation code.
-- Use official Fabric documentation and actual APIs for the selected Minecraft version.
-- Never assume an API exists without verifying it.
-- Keep dependencies minimal.
-- Use appropriate separation of registration, blocks, items, recipes and world generation.
-- Build and test after every meaningful implementation milestone.
-- Explain technical decisions in plain language.
-- Never silently change approved requirements.
-- Never upgrade Minecraft, Fabric or dependencies without my approval.
-- Use Git checkpoints before substantial changes.
+| Folder | Mod | Side | Status |
+|---|---|---|---|
+| [`nordicberries/`](nordicberries/README.md) | Nordic Berries: blueberries, lingonberries, dyes, soups, world generation | Server and client | Feature complete, in testing |
+| [`quietpets/`](quietpets/README.md) | Quiet Pets: locally mute noisy tamed cats and wolves | Client only | Skeleton built, no features yet |
 
-FIRST TASK:
-Do not implement the mod yet.
-1. Inspect the available development environment.
-2. Verify the correct Java version and Fabric toolchain for Minecraft 26.4.1.
-3. Propose the project structure.
-4. Identify potential technical risks.
-5. Prepare an implementation plan.
-6. Present the plan for my approval.
+## Documentation convention
 
-We will work in small, independently testable milestones.
+Each mod folder contains:
+
+| File | Purpose |
+|---|---|
+| `README.md` | What the mod does, the approved requirements, and a "Suggestions and ideas" section |
+| `CURRENT.md` | The milestone being worked on, its status, decisions made, and how to test it |
+| `BACKLOG.md` | Planned and proposed work that is not started yet |
+
+## Toolchain
+
+Versions are pinned in [`gradle.properties`](gradle.properties). Do not upgrade them without approval.
+
+| Component | Version |
+|---|---|
+| Minecraft | 26.4.1 |
+| Java | 25 |
+| Fabric Loader | 0.20.1 |
+| Fabric API | 0.170.1+26.4.1 |
+| Fabric Loom | 1.20.2 |
+| Gradle | 9.9.4 (wrapper) |
+
+Minecraft 26.x is unobfuscated, so there are no mappings. The Loom plugin ID is `net.fabricmc.fabric-loom`.
+
+## Common tasks
+
+Run from the repository root.
+
+| Task | Command |
+|---|---|
+| Build all mods | `./gradlew build` |
+| Start the dev client | `./run.sh` (Nordic Berries) or `./run.sh quietpets` |
+| Regenerate placeholder textures | `node tools/generate_textures.js` |
+
+`run.sh` opens a world named `test_world` directly if it exists in `<mod>/run/saves/`. The dev client uses an offline test account, not a real Minecraft account.
+
+Built jars are in `<mod>/build/libs/`.
+
+## Layout
+
+```
+little_things/
+  build.gradle, settings.gradle, gradle.properties   shared build configuration
+  gradlew, gradlew.bat, gradle/                      Gradle wrapper
+  run.sh                                             starts the dev client
+  tools/                                             helper scripts
+  ideas/                                             rough ideas for future mods
+  nordicberries/                                     mod
+  quietpets/                                         mod
+```
+
+A mod is added to the build by listing it in `settings.gradle` with `include '<folder>'`.
+
+## Licence
+
+MIT. See [`LICENSE`](LICENSE).

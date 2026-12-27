@@ -1,15 +1,23 @@
 #!/usr/bin/env bash
-# Starts the Minecraft dev client with the Nordic Berries mod loaded.
-# If a world named "test_world" exists, it is opened directly.
+# Starts the Minecraft dev client with one mod loaded.
+# Usage: ./run.sh [mod]    (default: nordicberries)
+# If a world named "test_world" exists for that mod, it is opened directly.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-WORLD="test_world"
-ARGS=()
-if [ -d "nordicberries/run/saves/$WORLD" ]; then
-	ARGS+=("-PquickPlayWorld=$WORLD")
-else
-	echo "No '$WORLD' yet. Create it once in the game (see README) and it will open automatically next time."
+MOD="${1:-nordicberries}"
+if [ ! -f "$MOD/build.gradle" ]; then
+	echo "Unknown mod '$MOD'. Available:"
+	ls -d */ | while read -r d; do [ -f "${d}build.gradle" ] && echo "  ${d%/}"; done
+	exit 1
 fi
 
-./gradlew :nordicberries:runClient "${ARGS[@]}" --console=plain
+WORLD="test_world"
+ARGS=()
+if [ -d "$MOD/run/saves/$WORLD" ]; then
+	ARGS+=("-PquickPlayWorld=$WORLD")
+else
+	echo "No '$WORLD' yet for $MOD. Create it once in the game and it will open automatically next time."
+fi
+
+./gradlew ":$MOD:runClient" "${ARGS[@]}" --console=plain

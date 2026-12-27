@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "nordicberries:lingonberries",
+    "nordicberries:lingonberries",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "nordicberries:lingonberry_soup"
+  }
+}

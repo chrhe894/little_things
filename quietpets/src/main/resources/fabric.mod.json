@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "quietpets",
+	"version": "${version}",
+	"name": "Quiet Pets",
+	"description": "Locally mute noisy tamed cats and wolves. Client-side only: other players are not affected.",
+	"authors": [
+		"Christer Hellberg"
+	],
+	"contact": {
+		"sources": "https://github.com/chrhe894/little_things"
+	},
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"io.github.chrhe894.quietpets.QuietPetsClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

@@ -11,5 +11,9 @@ public final class ModCreativeTabs {
 	public static void init() {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
 			.register(output -> output.insertAfter(Items.SWEET_BERRIES, ModItems.BLUEBERRIES, ModItems.LINGONBERRIES));
+
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
+			.register(output -> output.insertAfter(
+				Items.BEETROOT_SOUP, ModItems.BLUEBERRY_SOUP, ModItems.LINGONBERRY_SOUP, ModItems.SWEET_BERRY_SOUP));
 	}
 }

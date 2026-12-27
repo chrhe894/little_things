@@ -2,5 +2,8 @@
   "block.nordicberries.blueberry_bush": "Blueberry Bush",
   "block.nordicberries.lingonberry_bush": "Lingonberry Bush",
   "item.nordicberries.blueberries": "Blueberries",
-  "item.nordicberries.lingonberries": "Lingonberries"
+  "item.nordicberries.lingonberries": "Lingonberries",
+  "item.nordicberries.blueberry_soup": "Blueberry Soup",
+  "item.nordicberries.lingonberry_soup": "Lingonberry Soup",
+  "item.nordicberries.sweet_berry_soup": "Sweet Berry Soup"
 }
