@@ -9,7 +9,7 @@ All code is written and maintained with AI assistance. The product owner approve
 | Folder | Mod | Side | Status |
 |---|---|---|---|
 | [`nordicberries/`](nordicberries/README.md) | Nordic Berries: blueberries, lingonberries, dyes, soups, world generation | Server and client | Feature complete, in testing |
-| [`quietpets/`](quietpets/README.md) | Quiet Pets: locally mute noisy tamed cats and wolves | Client only | Skeleton built, no features yet |
+| [`quietpets/`](quietpets/README.md) | Quiet Pets: locally mute noisy tamed cats and wolves | Client only | Milestones 1 to 5 built, testing |
 
 ## Documentation convention
 
@@ -46,7 +46,7 @@ Run from the repository root.
 | Start the dev client | `./run.sh` (Nordic Berries) or `./run.sh quietpets` |
 | Regenerate placeholder textures | `node tools/generate_textures.js` |
 
-`run.sh` opens a world named `test_world` directly if it exists in `<mod>/run/saves/`. The dev client uses an offline test account, not a real Minecraft account.
+`run.sh` opens a world named `test_world` directly if it exists in `<mod>/run/saves/`. The dev client uses an offline test account named `DevPlayer`, not a real Minecraft account. The fixed name keeps your player ID, and so your pets, the same between runs.
 
 Built jars are in `<mod>/build/libs/`.
 

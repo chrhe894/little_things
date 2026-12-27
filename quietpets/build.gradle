@@ -11,6 +11,8 @@ loom {
 
 	runs {
 		client {
+			// Fixed offline name, so the player ID (and pet ownership) stays the same between runs.
+			programArgs '--username', 'DevPlayer'
 			// Set by run.sh (-PquickPlayWorld=<folder>) to open a saved world directly.
 			if (project.hasProperty('quickPlayWorld')) {
 				programArgs '--quickPlaySingleplayer', project.property('quickPlayWorld')

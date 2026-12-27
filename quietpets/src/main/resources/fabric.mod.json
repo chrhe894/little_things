@@ -12,6 +12,12 @@
 	},
 	"license": "MIT",
 	"environment": "client",
+	"mixins": [
+		{
+			"config": "quietpets.client.mixins.json",
+			"environment": "client"
+		}
+	],
 	"entrypoints": {
 		"client": [
 			"io.github.chrhe894.quietpets.QuietPetsClient"

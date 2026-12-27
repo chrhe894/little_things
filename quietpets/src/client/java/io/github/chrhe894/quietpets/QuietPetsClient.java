@@ -10,6 +10,9 @@ public class QuietPetsClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		QuietPetsConfig.load();
+		MuteKeybind.init();
+		QuietPetsCommand.init();
 		LOGGER.info("Quiet Pets loaded");
 	}
 }

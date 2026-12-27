@@ -1,0 +1,14 @@
+{
+  "key.category.quietpets.pets": "Quiet Pets",
+  "key.quietpets.toggle_mute": "Mute or unmute pet",
+  "message.quietpets.muted": "%s muted",
+  "message.quietpets.unmuted": "%s unmuted",
+  "message.quietpets.not_tamed": "%s is not tamed",
+  "message.quietpets.species_muted": "All %s are muted. Use /quietpets to change this",
+  "command.quietpets.species.cats": "cats",
+  "command.quietpets.species.wolves": "wolves",
+  "command.quietpets.all_muted": "All %s: muted",
+  "command.quietpets.all_audible": "All %s: not muted (individual mutes still apply)",
+  "command.quietpets.individual": "Individually muted pets: %s",
+  "command.quietpets.reloaded": "Quiet Pets settings reloaded"
+}
