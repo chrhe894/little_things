@@ -20,7 +20,7 @@ public class NordicBerries implements ModInitializer {
 		ModItems.init();
 		ModCreativeTabs.init();
 		ModWorldGen.init();
-		LOGGER.info("Nordic Berries loaded");
+		LOGGER.debug("Nordic Berries loaded");
 	}
 
 	public static Identifier id(String path) {

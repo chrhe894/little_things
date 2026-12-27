@@ -13,8 +13,8 @@ import net.minecraft.network.chat.Component;
  * Client-side command to change the global switches.
  * <pre>
  * /quietpets                  show the current settings
- * /quietpets cats on|off      mute or unmute all tamed cats
- * /quietpets wolves on|off    mute or unmute all tamed wolves
+ * /quietpets cats mute|unmute  mute or unmute all tamed cats
+ * /quietpets wolves mute|unmute  mute or unmute all tamed wolves
  * /quietpets reload           read the config file again
  * </pre>
  */
@@ -50,12 +50,12 @@ public final class QuietPetsCommand {
 				showSwitch(context.getSource(), name, current.getAsBoolean());
 				return 1;
 			})
-			.then(ClientCommands.literal("on").executes(context -> {
+			.then(ClientCommands.literal("mute").executes(context -> {
 				setter.accept(true);
 				showSwitch(context.getSource(), name, true);
 				return 1;
 			}))
-			.then(ClientCommands.literal("off").executes(context -> {
+			.then(ClientCommands.literal("unmute").executes(context -> {
 				setter.accept(false);
 				showSwitch(context.getSource(), name, false);
 				return 1;

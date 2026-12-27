@@ -48,3 +48,4 @@ Proposals only, not approved requirements. Planned work is in [BACKLOG.md](BACKL
 - Use a plain key toggle instead of a menu: look at the pet, press the key, show "Muted" or "Unmuted" in the action bar.
 - Optional global switches for "all my cats" and "all my wolves".
 - Keep hurt and death sounds audible so the player still hears when a pet is in danger.
+- Shift+G to toggle a whole species from the crosshair.

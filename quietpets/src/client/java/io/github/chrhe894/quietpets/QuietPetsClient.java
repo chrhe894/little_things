@@ -13,6 +13,6 @@ public class QuietPetsClient implements ClientModInitializer {
 		QuietPetsConfig.load();
 		MuteKeybind.init();
 		QuietPetsCommand.init();
-		LOGGER.info("Quiet Pets loaded");
+		LOGGER.debug("Quiet Pets loaded");
 	}
 }

@@ -2,18 +2,18 @@
 
 ## Focus
 
-Testing Milestones 3 to 5, then Milestone 6 (polish).
+Milestones 0 to 5 are done and tested. Milestone 6 (polish) is the only planned work left.
 
 ## Milestones
 
 | # | Milestone | Status |
 |---|---|---|
 | 0 | Gradle skeleton, empty mod launches | Done, tested |
-| 1 | Blueberries (bush, growth, harvest, food) | Done, planting and growth tested. Harvest and eating not confirmed |
+| 1 | Blueberries (bush, growth, harvest, food) | Done, tested |
 | 2 | Lingonberries | Done, tested |
-| 3 | Dyes | Built, not tested |
-| 4 | Soups | Built, not tested |
-| 5 | World generation | Built, not tested |
+| 3 | Dyes | Done, tested |
+| 4 | Soups | Done, tested |
+| 5 | World generation | Done, tested |
 | 6 | Polish (mod icon) | Not started, see [BACKLOG.md](BACKLOG.md) |
 
 ## Approved decisions
@@ -26,13 +26,13 @@ Testing Milestones 3 to 5, then Milestone 6 (polish).
 - Dyes: 1 berry crafts 1 dye (blueberries to blue, lingonberries to red).
 - Soups: 1 bowl + 2 berries + 1 sugar. Blueberry, lingonberry and sweet berry soup. 6 nutrition, 0.6 saturation, stack size 1, returns the bowl, no effects.
 
-## Decisions made without explicit approval (change if wrong)
+## Decisions made without explicit approval (tested and accepted by the product owner)
 
 - World generation biomes: blueberries in taiga, old growth pine and spruce taiga, and birch forest. Lingonberries in taiga, old growth pine and spruce taiga, snowy taiga and grove.
 - Patch rarity is 1 in 48 chunks, with fully grown bushes.
 - The soup interpretation of "2-3" is 3 drumsticks (6 nutrition).
 
-## How to test
+## How to test (all items below have passed)
 
 Start with `./run.sh` (see the top-level README for the `test_world` setup). Useful commands:
 
@@ -50,8 +50,4 @@ Checklist:
 3. Craft blue dye and red dye from the berries.
 4. Craft the three soups, eat one, and confirm the bowl comes back.
 5. Create a new default world (not the flat `test_world`), find a taiga, and confirm berry patches generate.
-6. Check the log for errors mentioning `nordicberries`.
-
-## Uncommitted work
-
-At the time of writing, soups, world generation and the documentation files are not committed.
+6. Check `nordicberries/run/logs/latest.log` for errors or warnings mentioning `nordicberries`. The "loaded" message is at debug level, so it appears in `debug.log` only.

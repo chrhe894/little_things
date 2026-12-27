@@ -8,8 +8,8 @@ All code is written and maintained with AI assistance. The product owner approve
 
 | Folder | Mod | Side | Status |
 |---|---|---|---|
-| [`nordicberries/`](nordicberries/README.md) | Nordic Berries: blueberries, lingonberries, dyes, soups, world generation | Server and client | Feature complete, in testing |
-| [`quietpets/`](quietpets/README.md) | Quiet Pets: locally mute noisy tamed cats and wolves | Client only | Milestones 1 to 5 built, testing |
+| [`nordicberries/`](nordicberries/README.md) | Nordic Berries: blueberries, lingonberries, dyes, soups, world generation | Server and client | Feature complete, tested |
+| [`quietpets/`](quietpets/README.md) | Quiet Pets: locally mute noisy tamed cats and wolves | Client only | Feature complete, multiplayer test deferred |
 
 ## Documentation convention
 
@@ -49,6 +49,10 @@ Run from the repository root.
 `run.sh` opens a world named `test_world` directly if it exists in `<mod>/run/saves/`. The dev client uses an offline test account named `DevPlayer`, not a real Minecraft account. The fixed name keeps your player ID, and so your pets, the same between runs.
 
 Built jars are in `<mod>/build/libs/`.
+
+## Logs
+
+Informational messages from the mods use the debug level. In the dev client they are written to `<mod>/run/logs/debug.log`, while the console and `latest.log` show info and above. Warnings and errors are shown normally.
 
 ## Layout
 

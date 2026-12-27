@@ -58,10 +58,31 @@ public final class PetSoundFilter {
 		}
 
 		if (best != null && MuteState.isMuted(best)) {
-			QuietPetsClient.LOGGER.info("Muted {} from {}", id, best.getType().getDescriptionId());
+			QuietPetsClient.LOGGER.debug("Muted {} from {}", id, best.getType().getDescriptionId());
 			return true;
 		}
+		logNotMuted(level, id, area, x, y, z, best);
 		return false;
+	}
+
+	/** Debug log only: explains why a cat or wolf sound was left audible. */
+	private static void logNotMuted(ClientLevel level, Identifier id, AABB area, double x, double y, double z, TamableAnimal matched) {
+		String path = id.getPath();
+		if (!path.startsWith("entity.cat") && !path.startsWith("entity.wolf")) {
+			return;
+		}
+		if (matched != null) {
+			QuietPetsClient.LOGGER.debug("Not muted {}: matched a tamed {} that is not muted", id, matched.getType().getDescriptionId());
+			return;
+		}
+		StringBuilder reason = new StringBuilder();
+		for (TamableAnimal pet : level.getEntitiesOfClass(TamableAnimal.class, area)) {
+			if (pet instanceof Cat || pet instanceof Wolf) {
+				reason.append(String.format(" [%s tame=%s vocal=%s dist=%.2f]",
+					pet.getType().getDescriptionId(), pet.isTame(), isVocalSound(pet, id), Math.sqrt(pet.distanceToSqr(x, y, z))));
+			}
+		}
+		QuietPetsClient.LOGGER.debug("Not muted {}: no tamed vocal pet matched.{}", id, reason.length() == 0 ? " No cat or wolf within 2 blocks." : reason);
 	}
 
 	/**

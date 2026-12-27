@@ -2,7 +2,7 @@
 
 ## Focus
 
-Milestone 5: global switches. The specification in [README.md](README.md) is the starting point.
+Milestones 1 to 5 are done and tested. Only the deferred multiplayer test (Milestone 6) remains.
 
 ## Status
 
@@ -14,7 +14,7 @@ Milestone 5: global switches. The specification in [README.md](README.md) is the
 | Milestone 2: sound filtering | Done, tested |
 | Milestone 3: keybind and targeting | Done, tested |
 | Milestone 4: saving mutes | Done, tested |
-| Milestone 5: global switches | Built, not tested |
+| Milestone 5: global switches | Done, tested |
 | Milestone 6: multiplayer test | Deferred by the product owner |
 
 ## Approved decisions
@@ -23,7 +23,7 @@ Milestone 5: global switches. The specification in [README.md](README.md) is the
 2. Any tamed cat or wolf can be muted, including pets owned by other players. Muting only changes the local player's audio.
 3. Per-pet muting plus global "all cats" and "all wolves" switches.
 4. The damaged README passage was removed by the product owner.
-5. The global switches can be changed both through a client command (such as `/quietpets cats off`) and in the config file.
+5. The global switches can be changed both through a client command (such as `/quietpets cats mute`) and in the config file.
 6. Only tamed cats and wolves are affected. Wild animals are never muted.
 7. The milestone list in [BACKLOG.md](BACKLOG.md) is approved. Milestone 6 (multiplayer test) is deferred and will be done later.
 8. Cat hiss stays audible.
@@ -31,7 +31,7 @@ Milestone 5: global switches. The specification in [README.md](README.md) is the
 10. Targeting uses normal interaction range (about 3 blocks).
 11. Baby cats and wolves are treated like adults, using their baby sound sets.
 12. A pet is muted if its species switch is on, or if it was muted individually. When a species switch is on, G on a pet of that species shows a message and changes nothing, so individual choices are kept for when the switch goes off. (My choice, change if wrong.)
-13. Command: `/quietpets` (status), `/quietpets cats on|off`, `/quietpets wolves on|off`, `/quietpets reload` (re-read the config file).
+13. Command: `/quietpets` (status), `/quietpets cats mute|unmute`, `/quietpets wolves mute|unmute`, `/quietpets reload` (re-read the config file).
 
 ## Open questions
 
@@ -41,18 +41,35 @@ None.
 
 Done for the sound system. Findings are in [BACKLOG.md](BACKLOG.md) under "Research findings".
 
-## How to test Milestone 5
+## How to use
 
-1. Run `./run.sh quietpets` with at least one cat and one wolf nearby (tamed).
-2. `/quietpets` shows the status of both switches and how many pets are muted individually.
-3. `/quietpets cats on`: every tamed cat goes silent, wolves are unaffected. `/quietpets cats off` brings them back.
-4. Same for `/quietpets wolves on|off`.
-5. With `cats on`, press G on a cat. The action bar says all cats are muted and nothing else changes.
-6. Mute one cat individually with G, then run `/quietpets cats on` and `/quietpets cats off`. That cat should still be muted.
-7. Restart the game. The switches should keep their value (see `quietpets/run/config/quietpets.json`: `muteAllCats`, `muteAllWolves`).
-8. Edit the file by hand (for example set `muteAllWolves` to true), run `/quietpets reload`, and check that the status and the sounds change.
-9. Tab completion should offer `cats`, `wolves` and `reload`, then `on` and `off`.
+| Action | How |
+|---|---|
+| Mute or unmute one pet | Look at a tamed cat or wolf within interaction range and press G (rebindable under Options, Controls, Quiet Pets). The action bar shows the result |
+| Mute or unmute all cats | `/quietpets cats mute` or `/quietpets cats unmute` |
+| Mute or unmute all wolves | `/quietpets wolves mute` or `/quietpets wolves unmute` |
+| Show settings | `/quietpets` |
+| Re-read the config file | `/quietpets reload` |
+
+Settings are saved in `config/quietpets.json` (`quietpets/run/config/quietpets.json` in the dev client): `muteAllCats`, `muteAllWolves` and `mutedPets` (UUIDs of individually muted pets).
+
+Only idle vocal sounds of tamed pets are muted: cat meow, purr and purreow, and wolf ambient, growl, pant and whine. Hurt, death, step and eat sounds, the cat hiss and everything from wild animals stay audible.
+
+## Logging
+
+All informational messages from the mod use the debug level. In the dev client, debug lines go to `quietpets/run/logs/debug.log` and the console and `latest.log` stay quiet. Warnings (an unreadable or unwritable config file) are still shown normally.
+
+Useful debug lines:
+- `Muted <sound> from <pet>`: a sound was dropped.
+- `Not muted <sound>: ...`: a cat or wolf sound was left audible, with the reason (no tamed pet matched, or the matched pet is not muted).
+
+## Known limits
+
+- The server sends pet sounds by position, so the mod matches each sound to the nearest tamed cat or wolf within 2 blocks that can make that sound. With several pets of the same kind packed together, the wrong one can occasionally be chosen.
+- UUIDs of pets that no longer exist stay in the config file. This is harmless.
+- The config file is a client preference file, shared by all accounts and worlds on the installation.
+- The Milestone 6 multiplayer test has not been done. The mod only uses client-side hooks, so other players are not affected by design.
 
 ## Next step
 
-Test Milestone 5. Then the planned milestones are done except the deferred multiplayer test (Milestone 6).
+Nothing is planned. See [BACKLOG.md](BACKLOG.md) for proposals.
