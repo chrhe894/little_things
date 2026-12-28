@@ -17,6 +17,8 @@ public class PotionBagClient implements ClientModInitializer {
 			(WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, ModMenus.POTION_BAG, PotionBagScreen::new
 		);
 
+		QuickKeys.init();
+
 		// The server sends the new bag contents and held pile after every change in the open screen.
 		ClientPlayNetworking.registerGlobalReceiver(BagContentsPayload.TYPE, (payload, context) -> {
 			if (context.player().containerMenu instanceof PotionBagMenu menu && menu.containerId == payload.containerId()) {

@@ -9,13 +9,14 @@ The full idea, the research and the reasoning are in [`../ideas/potion_bag.md`](
 - Looks like a classic leather doctor's bag with a gold clasp at the top.
 - 16 slots, each holding up to 16 identical potions (256 in total). Two potions share a slot only if they are completely identical.
 - Accepts drinkable, splash and lingering potions.
-- **Quick drink** key (default V): drinks the first drinkable potion in the bag, instantly.
+- **Quick drink** key (default V): drinks the first drinkable potion in the bag after a short drinking delay (about 1.6 seconds, with the drinking sound, cancelled by damage).
 - **Quick throw** key (default B): throws the first splash or lingering potion in the bag.
 - Drink and throw share one cooldown of 3 seconds.
-- If the first slot does not hold a suitable potion, the next slot that does is used.
+- If the first slot does not hold a suitable potion, the next slot that does is used. In the screen, a gold line marks the pile quick drink uses and a blue line the pile quick throw uses.
 - The keys work when the bag is anywhere in the inventory, hotbar or offhand.
 - A 16-slot screen that works like a chest: left-click picks up a whole pile, right-click one potion, the mouse wheel over a pile moves one potion at a time (only inside the screen), shift-click moves one potion into the inventory. This is how the player chooses the first slot.
-- Recipe: 5 leather and 3 gold ingots.
+- Recipe: 5 leather and 3 gold ingots. It appears in the recipe book once the player has a brewing stand or a milk potion.
+- A **milk potion** (drinkable, splash and lingering) that removes all effects, good and bad. Brewed from an Awkward Potion and a Milk Bucket, and found rarely when brushing suspicious sand and gravel.
 
 ```
 G G G

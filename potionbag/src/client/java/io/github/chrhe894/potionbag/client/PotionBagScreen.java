@@ -29,7 +29,8 @@ import net.minecraft.world.item.ItemStackTemplate;
  *   <li>Shift-left-click a pile: move one potion straight into the inventory.</li>
  *   <li>Left-click with a single potion on the normal cursor: put it into the bag.</li>
  * </ul>
- * The first slot is the one the quick drink and quick throw keys use (they come in a later milestone).
+ * A gold line under a pile marks the first drinkable potion (the quick drink key) and a blue line marks the first
+ * splash or lingering potion (the quick throw key).
  */
 public class PotionBagScreen extends AbstractContainerScreen<PotionBagMenu> {
 	private static final Identifier BACKGROUND = PotionBag.id("textures/gui/potion_bag.png");
@@ -40,7 +41,8 @@ public class PotionBagScreen extends AbstractContainerScreen<PotionBagMenu> {
 	private static final int GRID_TOP = 18;
 
 	private static final int COLOR_HOVER = 0x80FFFFFF;
-	private static final int COLOR_FIRST_SLOT = 0xFFE8B800;
+	private static final int COLOR_FIRST_DRINKABLE = 0xFFE8B800;
+	private static final int COLOR_FIRST_THROWABLE = 0xFF3C9DFF;
 	private static final int COLOR_LABEL = 0xFF404040;
 
 	public PotionBagScreen(PotionBagMenu menu, Inventory inventory, Component title) {
@@ -69,6 +71,8 @@ public class PotionBagScreen extends AbstractContainerScreen<PotionBagMenu> {
 	private void extractBagCells(GuiGraphicsExtractor graphics) {
 		PotionBagContents contents = this.menu.getContents();
 		int hovered = this.cellAt(graphics.mouseX(), graphics.mouseY());
+		int firstDrinkable = contents.firstSlotWhere(PotionBagContents::isDrinkable);
+		int firstThrowable = contents.firstSlotWhere(PotionBagContents::isThrowable);
 
 		for (int cell = 0; cell < PotionBagContents.MAX_SLOTS; cell++) {
 			int x = this.leftPos + GRID_LEFT + (cell % PotionBagMenu.GRID_COLUMNS) * CELL_SIZE;
@@ -79,9 +83,12 @@ public class PotionBagScreen extends AbstractContainerScreen<PotionBagMenu> {
 				graphics.item(stack, x, y);
 				graphics.itemDecorations(this.font, stack, x, y);
 			}
-			if (cell == 0) {
-				// A thin gold line under the first slot marks the one quick drink and quick throw use.
-				graphics.fill(x, y + 16, x + 16, y + 17, COLOR_FIRST_SLOT);
+			if (cell == firstDrinkable) {
+				// A thin gold line marks the pile the quick drink key uses.
+				graphics.fill(x, y + 16, x + 16, y + 17, COLOR_FIRST_DRINKABLE);
+			} else if (cell == firstThrowable) {
+				// A thin blue line marks the pile the quick throw key uses.
+				graphics.fill(x, y + 16, x + 16, y + 17, COLOR_FIRST_THROWABLE);
 			}
 			if (cell == hovered) {
 				graphics.fill(x, y, x + 16, y + 16, COLOR_HOVER);

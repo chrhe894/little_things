@@ -5,6 +5,7 @@ import io.github.chrhe894.potionbag.component.PotionBagContents;
 import io.github.chrhe894.potionbag.item.PotionBagItem;
 import io.github.chrhe894.potionbag.network.BagAction;
 import io.github.chrhe894.potionbag.network.BagContentsPayload;
+import io.github.chrhe894.potionbag.network.BagSounds;
 import io.github.chrhe894.potionbag.registry.ModComponents;
 import io.github.chrhe894.potionbag.registry.ModMenus;
 import java.util.Optional;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -157,6 +159,67 @@ public class PotionBagMenu extends AbstractContainerMenu {
 		return ItemStack.EMPTY;
 	}
 
+	/**
+	 * Clicks on the inventory slots while a pile is held. The held pile is not a real item, so the normal cursor logic
+	 * must not run: it would pick up the item under the mouse and leave the pile floating along with it. Instead:
+	 * <ul>
+	 *   <li>a click on an empty slot puts one potion of the pile there,</li>
+	 *   <li>a click on a potion bag puts the held potions into that bag, as far as they fit,</li>
+	 *   <li>every other click does nothing.</li>
+	 * </ul>
+	 * The client skips the normal logic too and waits for the server's answer.
+	 */
+	@Override
+	public void clicked(int slotIndex, int buttonNum, ContainerInput containerInput, Player player) {
+		if (this.held != null && this.getCarried().isEmpty() && slotIndex >= 0 && slotIndex < PLAYER_SLOT_COUNT) {
+			if (containerInput == ContainerInput.PICKUP && player instanceof ServerPlayer serverPlayer) {
+				this.placeHeldOnInventorySlot(serverPlayer, slotIndex);
+			}
+			return;
+		}
+		super.clicked(slotIndex, buttonNum, containerInput, player);
+	}
+
+	private void placeHeldOnInventorySlot(ServerPlayer player, int slotIndex) {
+		ItemStackTemplate pile = this.held;
+		if (pile == null) {
+			return;
+		}
+		Slot slot = this.slots.get(slotIndex);
+		ItemStack target = slot.getItem();
+
+		if (target.getItem() instanceof PotionBagItem) {
+			PotionBagContents.InsertResult result = PotionBagItem.getContents(target).tryInsert(PotionBagContents.displayStack(pile));
+			if (result.inserted() == 0) {
+				BagSounds.playToAll(player, SoundEvents.BUNDLE_INSERT_FAIL, 1.0F, 1.0F);
+				return;
+			}
+			int left = pile.count() - result.inserted();
+			ItemStackTemplate newHeld = left > 0 ? pile.withCount(left) : null;
+			target.set(ModComponents.BAG_CONTENTS, result.contents());
+			if (target == this.findBag(player)) {
+				this.contents = result.contents();
+			}
+			this.held = newHeld;
+			slot.setChanged();
+			this.sendState(player);
+			this.playSound(player, true);
+			return;
+		}
+
+		if (!target.isEmpty()) {
+			return;
+		}
+		ItemStack potion = PotionBagContents.potionOf(pile);
+		if (potion.isEmpty() || !slot.mayPlace(potion)) {
+			return;
+		}
+		slot.setByPlayer(potion);
+		this.held = pile.count() > 1 ? pile.withCount(pile.count() - 1) : null;
+		this.sendState(player);
+		this.playSound(player, false);
+	}
+
 	/** Server side only. Applies one action on a cell from the screen. */
 	public void handleAction(ServerPlayer player, BagAction action, int cell) {
 		ItemStack bag = this.findBag(player);
@@ -207,7 +270,7 @@ public class PotionBagMenu extends AbstractContainerMenu {
 			this.commit(player, bag, new BagPiles.State(result.contents(), before.held()));
 			this.playSound(player, true);
 		} else if (PotionBagContents.isAcceptedPotion(carried)) {
-			player.playSound(SoundEvents.BUNDLE_INSERT_FAIL);
+			BagSounds.playToAll(player, SoundEvents.BUNDLE_INSERT_FAIL, 1.0F, 1.0F);
 		}
 	}
 
@@ -226,7 +289,7 @@ public class PotionBagMenu extends AbstractContainerMenu {
 			this.commit(player, bag, new BagPiles.State(removal.contents(), null));
 			this.playSound(player, false);
 		} else {
-			player.playSound(SoundEvents.BUNDLE_INSERT_FAIL);
+			BagSounds.playToAll(player, SoundEvents.BUNDLE_INSERT_FAIL, 1.0F, 1.0F);
 		}
 	}
 
@@ -235,13 +298,18 @@ public class PotionBagMenu extends AbstractContainerMenu {
 		bag.set(ModComponents.BAG_CONTENTS, state.contents());
 		this.contents = state.contents();
 		this.held = state.held();
-		ServerPlayNetworking.send(player, new BagContentsPayload(this.containerId, state.contents(), Optional.ofNullable(state.held())));
+		this.sendState(player);
+	}
+
+	/** Sends the current contents and held pile to the client, and syncs the inventory slots. */
+	private void sendState(ServerPlayer player) {
+		ServerPlayNetworking.send(player, new BagContentsPayload(this.containerId, this.contents, Optional.ofNullable(this.held)));
 		this.broadcastChanges();
 	}
 
 	private void playSound(ServerPlayer player, boolean insert) {
 		float pitch = 0.8F + player.getRandom().nextFloat() * 0.4F;
-		player.playSound(insert ? SoundEvents.BOTTLE_FILL : SoundEvents.BOTTLE_EMPTY, 0.8F, pitch);
+		BagSounds.playToAll(player, insert ? SoundEvents.BOTTLE_FILL : SoundEvents.BOTTLE_EMPTY, 0.8F, pitch);
 	}
 
 	/** When the screen closes, the held pile goes back into the bag. Whatever does not fit goes to the player. */

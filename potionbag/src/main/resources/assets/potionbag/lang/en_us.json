@@ -1,5 +1,16 @@
 {
   "item.potionbag.potion_bag": "Potion Bag",
   "item.potionbag.potion_bag.summary": "%s potions in %s of %s slots",
-  "item.potionbag.potion_bag.slot": "%sx %s"
+  "item.potionbag.potion_bag.slot": "%sx %s",
+  "key.category.potionbag.potion_bag": "Potion Bag",
+  "key.potionbag.quick_drink": "Quick drink from the potion bag",
+  "key.potionbag.quick_throw": "Quick throw from the potion bag",
+  "message.potionbag.no_drinkable": "No drinkable potion in the bag",
+  "message.potionbag.no_throwable": "No splash or lingering potion in the bag",
+  "message.potionbag.drink_cancelled": "Drinking interrupted",
+  "effect.potionbag.milk": "Milk",
+  "item.minecraft.potion.effect.milk": "Potion of Milk",
+  "item.minecraft.splash_potion.effect.milk": "Splash Potion of Milk",
+  "item.minecraft.lingering_potion.effect.milk": "Lingering Potion of Milk",
+  "item.minecraft.tipped_arrow.effect.milk": "Arrow of Milk"
 }

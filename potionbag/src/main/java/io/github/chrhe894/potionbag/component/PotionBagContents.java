@@ -5,6 +5,7 @@ import com.mojang.serialization.DataResult;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -15,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.PotionItem;
+import net.minecraft.world.item.ThrowablePotionItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipProvider;
 
@@ -83,6 +85,26 @@ public final class PotionBagContents implements TooltipProvider {
 			stack.setCount(slot.count());
 		}
 		return stack;
+	}
+
+	/** True for splash and lingering potions, which are thrown. */
+	public static boolean isThrowable(ItemStack stack) {
+		return !stack.isEmpty() && stack.getItem() instanceof ThrowablePotionItem;
+	}
+
+	/** True for potions that are drunk (not splash or lingering). */
+	public static boolean isDrinkable(ItemStack stack) {
+		return isAcceptedPotion(stack) && !isThrowable(stack);
+	}
+
+	/** The index of the first slot whose potion passes the test, or -1. */
+	public int firstSlotWhere(Predicate<ItemStack> test) {
+		for (int i = 0; i < this.slots.size(); i++) {
+			if (test.test(potionOf(this.slots.get(i)))) {
+				return i;
+			}
+		}
+		return -1;
 	}
 
 	/** True for drinkable, splash and lingering potions (all are {@link PotionItem}). Tipped arrows are not accepted. */

@@ -10,7 +10,7 @@ All code is written and maintained with AI assistance. The product owner approve
 |---|---|---|---|
 | [`nordicberries/`](nordicberries/README.md) | Nordic Berries: blueberries, lingonberries, dyes, soups, world generation | Server and client | Feature complete, tested |
 | [`quietpets/`](quietpets/README.md) | Quiet Pets: locally mute noisy tamed cats and wolves | Client only | Feature complete, multiplayer test deferred |
-| [`potionbag/`](potionbag/README.md) | Potion Bag: leather bag with 16 potion slots, quick drink and quick throw | Server and client | In development (inventory clicks and 16-slot screen built, quick keys next) |
+| [`potionbag/`](potionbag/README.md) | Potion Bag: leather bag with 16 potion slots, quick drink and quick throw | Server and client | In development (all features built, quick keys in testing, polish next) |
 
 ## Documentation convention
 
@@ -45,11 +45,12 @@ Run from the repository root.
 |---|---|
 | Build all mods | `./gradlew build` |
 | Start the dev client | `./run.sh` (Nordic Berries), `./run.sh quietpets` or `./run.sh potionbag` |
+| Start the dev client in the survival test world | add `--dev`, for example `./run.sh potionbag --dev` |
 | Regenerate placeholder textures | `node tools/generate_textures.js` |
 | Regenerate placeholder mod icons | `node tools/generate_icons.js` |
 | Regenerate the Potion Bag screen texture | `node tools/generate_gui.js` |
 
-`run.sh` opens a world named `test_world` directly if it exists in `<mod>/run/saves/`. The dev client uses an offline test account named `DevPlayer`, not a real Minecraft account. The fixed name keeps your player ID, and so your pets, the same between runs.
+`run.sh` opens the world `test_world` directly if it exists in `<mod>/run/saves/`. With `--dev` it opens `surv_test_world` instead. Create `test_world` in creative mode and `surv_test_world` in survival mode once, by hand, and they open automatically from then on. If the world does not exist, the game starts at the title screen. The dev client uses an offline test account named `DevPlayer`, not a real Minecraft account. The fixed name keeps your player ID, and so your pets, the same between runs.
 
 Built jars are in `<mod>/build/libs/`.
 
