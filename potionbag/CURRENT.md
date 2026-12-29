@@ -2,7 +2,7 @@
 
 ## Focus
 
-Milestones 0 to 5 and 7 are done and tested. Milestones 6 (brushing loot) and 8 (tooltip grid and polish) are built and waiting for tests. Milestone 9 (multiplayer test) is deferred.
+Milestones 0 to 7 are done and tested. Milestone 8 (tooltip grid, mod icon, recipe unlock) is built and is to be verified while playing for real. Milestone 9 (multiplayer test) is deferred. The mod is feature complete.
 
 ## Status
 
@@ -14,9 +14,9 @@ Milestones 0 to 5 and 7 are done and tested. Milestones 6 (brushing loot) and 8 
 | 3 | Quick drink and quick throw (keys V and B, shared 3 second cooldown) | Done, tested |
 | 4 | 16-slot screen for rearranging | Done, tested |
 | 5 | Milk potion: effect, potion, translations, brewing recipes | Done, tested |
-| 6 | Brushing loot: milk potion as a rare find (chances in [BACKLOG.md](BACKLOG.md)) | Built, not tested |
+| 6 | Brushing loot: milk potion as a rare find (chances in [BACKLOG.md](BACKLOG.md)) | Done, tested |
 | 7 | Drinking delay for quick drink (about 1.6 seconds, with the drinking sound) | Done, tested |
-| 8 | Tooltip grid, mod icon, translation check, balance notes | Built, not tested |
+| 8 | Tooltip grid, mod icon, translation check, balance notes | Built, to be verified while playing |
 | 9 | Multiplayer test and balance | Deferred until requested |
 
 ## Approved decisions
@@ -94,6 +94,10 @@ Brewing the milk potion (including the lingering one), throwing a lingering milk
 
 The drinking delay with the vanilla drinking sound works, and so do the sounds in the bag screen.
 
+### Brushing loot (Milestone 6)
+
+The milk potion turns up when brushing suspicious sand and gravel (the first one after about 20 to 30 blocks, which fits the approved chances of 4 to 10 percent). The vanilla finds still appear.
+
 ## How to test the recipe unlock
 
 Use a new survival world (or run `/advancement revoke @s everything` and `/recipe take @s *` in a world where you have the recipe). Open the recipe book: the Potion Bag must not be listed. Pick up or craft a brewing stand (`/give @s brewing_stand`): the recipe unlocks, with the usual toast and a new entry in the recipe book. Repeat in another new world with a milk potion instead (`/give @s potion[potion_contents={potion:"potionbag:milk"}]`, also with `splash_potion` and `lingering_potion`): it must unlock too, without a brewing stand. Also check that the bag can still be crafted by placing the pattern by hand.
@@ -120,21 +124,16 @@ These are observations for the product owner to decide on, not changes.
 - **Capacity:** 256 potions is a lot, but they must be brewed first. The recipe needs gold and leather and appears after a brewing stand or a milk potion.
 - **Open point:** the cooldown is a constant (60 ticks) in `QuickUse`. A server setting for it is in the backlog.
 
-## How to test Milestone 6
+## To verify while playing
 
-Brushing needs a **brush** (`/give @s brush`) and suspicious sand or gravel. The milk potion is a rare find, so test it with many blocks.
+These are built but not yet confirmed. The product owner will check them during normal play and report tweaks.
 
-1. Make brushable blocks that use a vanilla brushing table (the data key is `LootTable`; the command is untested, tell me if it is rejected):
-
-   `/setblock ~ ~ ~ minecraft:suspicious_sand{LootTable:"minecraft:archaeology/desert_well"}`
-
-   Brush it with the brush (hold right-click on the block). One item comes out. Do it many times: a Potion of Milk should come out about 8 times in 100.
-2. For many blocks at once you can try `/fill ~ ~ ~ ~9 ~ ~9 minecraft:suspicious_sand{LootTable:"minecraft:archaeology/desert_well"}` (100 blocks). If `/fill` rejects the data, use `/setblock` repeatedly.
-3. The other tables: `archaeology/desert_pyramid` (6%), `archaeology/trail_ruins_rare` (10%), `archaeology/trail_ruins_common` (4%), `archaeology/ocean_ruin_warm` and `archaeology/ocean_ruin_cold` (4% each). The vanilla items (sherds and so on) must still appear.
-4. The log (`potionbag/run/logs/latest.log`) must **not** contain "Expected max 1 loot from loot table". That warning means a table gave more than one item.
-5. In real worlds the same tables are used by desert wells, desert pyramids, trail ruins and ocean ruins. Optionally check one of them by brushing the suspicious blocks there.
-6. Check that the milk potion looks like a normal Potion of Milk (white) and can be drunk and put in the bag.
+1. **Tooltip:** the grid of potions, and the "Quick drink:" and "Quick throw:" lines (steps in "How to test Milestone 8").
+2. **Recipe unlock:** the recipe appears with a brewing stand **or** a milk potion (steps in "How to test the recipe unlock").
+3. **Mod icon:** the look of the placeholder icon in a mod list.
+4. **Feel of the compact pile order:** piles shift when one is picked up (see [BACKLOG.md](BACKLOG.md)).
+5. **PvP balance:** the 3 second shared cooldown and the instant throw (see "Balance notes").
 
 ## Next step
 
-Test Milestone 6 (brushing loot), then start Milestone 8 (tooltip grid and polish).
+Play the mod for real and note what to tweak. After that: the optional Swedish translation, a server setting for the cooldown, and the deferred multiplayer test, all listed in [BACKLOG.md](BACKLOG.md).

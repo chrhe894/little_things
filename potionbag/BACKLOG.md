@@ -8,7 +8,7 @@ Milestones approved by the product owner (see the plan in [`../ideas/potion_bag.
 4. **Quick drink and quick throw.** Done, tested. Two rebindable keys (V and B), server-side logic, shared 3 second cooldown, glass bottle handling, key packets with server checks.
 5. **16-slot screen.** Built before the quick keys. Chest-like piles with a held pile and the mouse wheel. Custom menu and screen with virtual slots, so potions can be moved in and out and rearranged. Every click is checked on the server.
 6. **Milk potion** (Milestone 5). Effect, potion, translations and the five brewing recipes. Done, tested.
-7. **Brushing loot** (Milestone 6). The milk potion as a rare find in the six brushing tables. Built.
+7. **Brushing loot** (Milestone 6). The milk potion as a rare find in the six brushing tables. Done, tested.
 8. **Drinking delay** (Milestone 7). Quick drink takes about 1.6 seconds with the drinking sound, cancelled by damage. Done, tested.
 9. **Tooltip grid and polish** (Milestone 8). Tooltip with a potion grid and the quick-key potions, mod icon, translation check and balance notes. Built.
 10. **Multiplayer test and balance** (Milestone 9). Deferred until requested.

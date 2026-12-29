@@ -10,7 +10,18 @@ All code is written and maintained with AI assistance. The product owner approve
 |---|---|---|---|
 | [`nordicberries/`](nordicberries/README.md) | Nordic Berries: blueberries, lingonberries, dyes, soups, world generation | Server and client | Feature complete, tested |
 | [`quietpets/`](quietpets/README.md) | Quiet Pets: locally mute noisy tamed cats and wolves | Client only | Feature complete, multiplayer test deferred |
-| [`potionbag/`](potionbag/README.md) | Potion Bag: leather bag with 16 potion slots, quick drink and quick throw | Server and client | Feature complete, final tests in progress (multiplayer test deferred) |
+| [`potionbag/`](potionbag/README.md) | Potion Bag: leather bag with 16 potion slots, quick drink and quick throw | Server and client | Feature complete, being verified while playing (multiplayer test deferred) |
+
+## Planned mods
+
+These are not started. Each has a specification in [`ideas/`](ideas/).
+
+| Idea | Side | Status |
+|---|---|---|
+| [Danger Indicator](ideas/danger_indicator.md): a bar under the boss bars that shows how dangerous the situation is, lowered by gear, light and preparation | Client only | Specified, ready for a first build (milestones 0 and 1) |
+| [Standing Mirror](ideas/standing_mirror.md): a photo-booth style mirror that shows your reflection within 4 blocks, with blue lips after blueberries | Server and client | Specified, starts with a time-boxed rendering experiment |
+| [Collection Albums](ideas/collection_albums.md): albums with cards for the mobs killed, food eaten and animals bred | Client, or server and client | Idea with research notes, scope not decided |
+| Chest Sorting and other rough ideas, see [ideas.md](ideas/ideas.md) | | Rough ideas |
 
 ## Documentation convention
 

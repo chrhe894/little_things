@@ -1,6 +1,6 @@
 # Danger Indicator (specification)
 
-Status: specification, fourth round. Gear scale, home detection and the cost of the checks are decided. Not yet approved as a plan.
+Status: specification, fifth round. Health, hunger and the kit (weapon, bow, shield) are part of every situation. Not yet approved as a plan.
 
 ## Idea
 
@@ -69,7 +69,7 @@ The danger has three layers.
 2. **Hazards (E).** The scenarios below. Each gives an **exposure** from 0 to 100: how dangerous it is for a player with no protection.
 3. **Protection (P).** Everything the player has or has done that lowers a hazard: armor, weapon, light, a closed base, food, the right kit for a dimension. Each protection has a strength from 0 to 1 and lowers only the hazards it is related to.
 
-For each hazard the remaining risk is `R = E x (1 - P)`, where P combines the protections that apply to that hazard (see the table "Protection"). The final value combines the background and all remaining risks, so several moderate risks add up and never exceed 100:
+For each hazard the remaining risk is `R = E x (1 - P) x V`, where P combines the protections that apply to that hazard (see the table "Protection") and V is the player's **vulnerability** from health and hunger (see "Health and hunger"). The final value combines the background and all remaining risks, so several moderate risks add up and never exceed 100:
 
 `danger = 100 x (1 - (1 - B/100) x product of (1 - R_i/100))`
 
@@ -88,6 +88,37 @@ The values under "Starting risk" are the **exposure for an unprotected player**.
 
 Everything the scoring uses must be something the player could see or hear. Mobs count when they are in the player's line of sight or very near (within 8 blocks), or when they are heard (see "Sound awareness"). Nothing is read from mobs behind walls that make no sound.
 
+## Health and hunger (in every situation)
+
+Health and hunger are not one scenario among many. They count in **every** situation, in two ways (decided by the product owner):
+
+1. **Vulnerability V.** The less health the player has, the more any hazard matters, because there is less room for a mistake. V multiplies every remaining risk.
+2. **A floor.** A player who is nearly dead is in danger whatever else is going on, so the bar never falls below a minimum when health or hunger is low.
+
+### Health
+
+- `h` is health plus absorption, divided by maximum health.
+- `V_health = 1 + (1 - h) squared`. At full health V is 1, at half health 1.25, at a quarter health 1.56 and at one tenth 1.81.
+- Floors on the danger: 8 health points (4 hearts) or lower: 50. 4 or lower: 75. 2 or lower: 90.
+
+### Hunger
+
+- `V_hunger = 1 + 0.3 x max(0, (8 - food) / 8)`, with food from 0 to 20. At 8 or more V is 1, and at 0 it is 1.3.
+- Floors: food 6 or lower (the player can no longer sprint): 20. Food 2 or lower: 35. Food 0: 50, and 60 when the difficulty is Hard (starvation can then kill, and hardcore is Hard).
+- Hunger also slows the healing of health, which is already in the health part.
+
+The total vulnerability is `V = V_health x V_hunger`, and no remaining risk can go above 100.
+
+## Readiness: weapon, bow and shield
+
+Some protections matter in every situation, even when nothing is near. A player who has no weapon is not ready for anything, and the bar should say so (decided by the product owner):
+
+- **Weapon.** Having a weapon lowers the danger by its gear score, as before. **Having no weapon at all is a high risk:** it adds a "not ready" risk of 35.
+- **Bow with arrows.** A bow (or crossbow) with at least 16 arrows always counts as good protection (0.15). Not having it adds a "not ready" risk of 8.
+- **Shield.** A shield in the off hand or the hotbar always counts as good protection (0.1). Not having it adds a "not ready" risk of 6.
+
+The "not ready" risks are added together and scaled by the place, so that the first minutes of a new world in daylight are not red, while a night, a cave or the Nether is: the scale is 0.5 in daylight on the surface, 0.9 underground, and 1.0 at night and in the Nether and the End. It can be lowered only by getting the items, which is what the player is meant to learn.
+
 ## Scenario catalogue
 
 | # | Scenario | How it is detected | Starting risk |
@@ -101,7 +132,7 @@ Everything the scoring uses must be something the player could see or hear. Mobs
 | 7 | **Falling** | see below | 0 to 100 |
 | 8 | **Lava** | lava within 3 blocks: 30. Within 1 block or standing in it: 90 or more. Fire resistance with plenty of time left removes it | 0 to 100 |
 | 9 | **Void** | the column of blocks below the player is empty all the way down, or the player is under the lowest allowed height. Larger when falling | 0 to 100 |
-| 10 | **Low health, hunger and bad effects** | health 6 or lower: 40 to 70. Starving, poison and wither add a little | 0 to 70 |
+| 10 | **Low health, hunger and bad effects** | see "Health and hunger". Bad effects (poison, wither, darkness) add a little on top | floors and vulnerability, not a fixed risk |
 | 11 | **Ranged attackers** | skeletons, pillagers, blazes or ghasts within 32 blocks with a clear line of sight and the aggressive flag or a drawn bow | 20 to 60 |
 | 12 | **Warden and deep dark** | a warden within 32 blocks: 40, and 95 at the highest anger level. Darkness effect present: +10 | 0 to 95 |
 | 13 | **Raid, boss and omen** | a raid bar or Bad Omen is active: at least 50. Bosses are already shown by their own bar, so they only add a little | 0 to 60 |
@@ -173,7 +204,7 @@ Each worn armor piece gets a value from its **material** and its **protection en
 | diamond | 0.70 |
 | netherite | 0.85 |
 
-Protection IV on a piece adds 0.15, so netherite with Protection IV is 1.00. Lower levels add a share (protection I is 0.04, II 0.08, III 0.11). Blast, fire and projectile protection count as 75 percent of the same level. A weapon works the same way: the material of the sword or axe, and Sharpness V adds 0.15.
+Protection IV on a piece adds 0.15, so netherite with Protection IV is 1.00. The levels in between add a share, so every level is a visible step: Protection I adds 0.04, II adds 0.08, III adds 0.11 and IV adds 0.15. Blast, fire and projectile protection count as 75 percent of the same level (decided). Thorns, Unbreaking and Mending are ignored (decided). A weapon works the same way: the material of the sword or axe, and Sharpness V adds 0.15.
 
 ### From score to protection
 
@@ -190,8 +221,8 @@ A single piece changes the score by about a quarter of its value, so each piece 
 |---|---|---|---|
 | Armor | the gear score of the worn pieces (see above) | melee mobs, creepers, ranged mobs, dark cave, Nether mobs | 0 to 1 by the gear score |
 | Weapon | the gear score of the best sword or axe in the hotbar or hand | mobs close by | 0 to 1 by the weapon score, counts half as much as armor |
-| Ranged weapon | a bow or crossbow with arrows in the inventory | mobs at a distance, skeletons, ghasts | 0.15 |
-| Shield | a shield in the off hand | ranged and melee | 0.1 |
+| Bow with arrows | a bow or crossbow and at least 16 arrows in the inventory | everything: mobs at a distance, skeletons, ghasts, and in general | 0.15, **in every situation** |
+| Shield | a shield in the off hand or the hotbar | ranged and melee | 0.1, **in every situation** |
 | Light | the share of dark spots (light level 7 or lower) among the floor places within 20 blocks of the player. Fewer dark places mean more protection | night mobs, dark cave | up to 0.6 |
 | Lit surroundings of the home | the same measure within 32 blocks of the home | night mobs at home | up to 0.6 |
 | Closed base | the walkable area around the player is closed (a rim of 2 blocks or a gap) within 64 blocks. See "Closed base" below | night mobs on the ground (not spiders, phantoms or endermen) | up to 0.9 |
@@ -255,7 +286,7 @@ The rule says mobs must not be able to walk into the base area: a rim 2 blocks h
 
 0. **Skeleton**, client-only, launches.
 1. **The bar:** drawn under the boss bars, length and color, with a fake value from a command, pulse and a key to hide it. No number and no text.
-2. **The engine:** background, hazards and protection in plain classes that can be tested without the game. The first hazards and protections: low health, drowning, lava, void, and the gear score of armor and weapon.
+2. **The engine:** background, hazards and protection in plain classes that can be tested without the game. Health and hunger (vulnerability and floors), the readiness check for weapon, bow and shield, drowning, lava, void, and the gear score of armor and weapon.
 3. **Falling:** the edge and landing check, water below, feather falling.
 4. **Light and darkness:** a sampled map of dark places (the cave, the night, the lit base), and the "house" effect.
 5. **Mob perimeter:** night and mob weights and closeness, lowered by armor and light.
@@ -283,14 +314,17 @@ The rule says mobs must not be able to walk into the base area: a rim 2 blocks h
 - **Mountains:** not judged. Only the fall within 3 blocks of the player counts.
 - **Closed base:** protects only against ground mobs. It is updated every 10 seconds.
 - **Phantoms:** counted when seen or heard, not stopped by a closed base, lowered by a roof.
+- **Health and hunger:** always included. Low health and low hunger make every hazard count more and set a floor under the bar.
+- **Fall limit:** compare the predicted damage with the player's current health.
+- **Protection enchantments:** Blast, Fire and Projectile count 75 percent of Protection, with a visible step between each level. Thorns, Unbreaking and Mending are ignored.
+- **Weapon, bow and shield:** always count. No weapon at all is a high risk, and a missing bow or shield adds a smaller one.
 
 ## Open questions
 
-1. **The fall limit:** the mod compares the predicted fall damage with the player's health (23 blocks at full health). Is that right, or do you want a fixed limit such as 30 blocks? I recommend the health comparison, because a hurt player dies from a shorter fall.
-2. **The scale of protection enchantments:** is it right that Blast, Fire and Projectile Protection count 75 percent of Protection? Or must it be plain Protection IV?
-3. **Thorns, Unbreaking and Mending** do not change the danger in this model. Is that right?
-4. **The weapon:** should a bow count as a weapon in the Overworld too, or only in the Nether?
-5. **The End:** the checklist comes later. The model has room for it.
+1. **The "not ready" risks:** weapon 35, bow with arrows 8 and shield 6, scaled by the place (0.5 in daylight on the surface, 1.0 at night and in the Nether). Are those the right sizes? In a brand new world the bar will start around 17 in daylight and drop when the player makes a sword.
+2. **Arrows:** is 16 arrows the right amount for "has a bow"?
+3. **Hunger floors:** is it right that hunger 0 sets a floor of 50, and 60 on Hard?
+4. **The End:** the checklist comes later. The model has room for it.
 
 ## Risks and effort
 
