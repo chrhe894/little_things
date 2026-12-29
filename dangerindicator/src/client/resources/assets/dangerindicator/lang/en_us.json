@@ -1,0 +1,9 @@
+{
+  "key.category.dangerindicator.danger_indicator": "Danger Indicator",
+  "key.dangerindicator.toggle_bar": "Show or hide the danger bar",
+  "command.dangerindicator.set": "Danger set to %s",
+  "command.dangerindicator.cleared": "Danger back to automatic",
+  "command.dangerindicator.shown": "Danger bar shown",
+  "command.dangerindicator.hidden": "Danger bar hidden",
+  "command.dangerindicator.info": "Boss bars: %s, danger bar y: %s, gui height: %s"
+}

@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "dangerindicator",
+	"version": "${version}",
+	"name": "Danger Indicator",
+	"description": "A bar under the boss bars that shows how dangerous the situation is, so new players can learn how to be safe. Client-side only.",
+	"authors": [
+		"Christer Hellberg"
+	],
+	"contact": {
+		"sources": "https://github.com/chrhe894/little_things"
+	},
+	"license": "MIT",
+	"environment": "client",
+	"mixins": [
+		{
+			"config": "dangerindicator.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"entrypoints": {
+		"client": [
+			"io.github.chrhe894.dangerindicator.DangerIndicatorClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
