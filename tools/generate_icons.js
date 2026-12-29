@@ -198,12 +198,58 @@ function quietPets() {
 	return img;
 }
 
+const roundRect = (x0, y0, x1, y1, r) => (x, y) => {
+	const cx = Math.max(x0 + r, Math.min(x1 - r, x));
+	const cy = Math.max(y0 + r, Math.min(y1 - r, y));
+	return x >= x0 && x <= x1 && y >= y0 && y <= y1 && Math.hypot(x - cx, y - cy) <= r;
+};
+
+/** A potion bottle with a cork, centred on x. */
+function bottle(img, cx, top, bodyColor, bodyDark, glow) {
+	const GLASS = [214, 232, 240], CORK = [150, 104, 60];
+	fill(img, rect(cx - 1.2, top + 2.2, cx + 1.2, top + 6), GLASS);
+	fill(img, rect(cx - 1.3, top, cx + 1.3, top + 2.2), CORK);
+	fill(img, circle(cx, top + 8.6, 3.4), (x, y) => (Math.hypot(x - cx, y - (top + 8.6)) > 2.4 ? bodyDark : bodyColor));
+	fill(img, circle(cx - 1.1, top + 7.6, 0.9), glow);
+}
+
+function potionBag() {
+	const img = blank();
+	background(img, [86, 52, 138], [34, 24, 70], 5);
+
+	// Two potion bottles standing in the bag.
+	bottle(img, 11, 3, [214, 54, 66], [136, 28, 44], [255, 168, 172]);
+	bottle(img, 21, 4, [60, 150, 224], [32, 88, 150], [170, 214, 250]);
+
+	const LEATHER = [132, 84, 46], LEATHER_L = [166, 112, 66], LEATHER_D = [88, 54, 30];
+	const GOLD = [240, 192, 60], GOLD_L = [255, 232, 130], GOLD_D = [170, 120, 24], CLASP = [60, 40, 20];
+
+	// Handle: an arch over the top of the bag, in front of the bottles' necks.
+	fill(img, (x, y) => y < 14.5 && Math.hypot(x - 16, y - 14.5) <= 5.2 && Math.hypot(x - 16, y - 14.5) >= 3.8, LEATHER_D);
+
+	// Body, lit from the left.
+	fill(img, roundRect(4.5, 14, 27.5, 28, 3.5), (x, y) => {
+		if (x < 8) return LEATHER_L;
+		if (x > 24) return LEATHER_D;
+		return LEATHER;
+	});
+	// Stitching.
+	for (let x = 7; x < 26; x += 3) set(img, Math.floor(x), 26, [196, 150, 100]);
+
+	// Gold frame along the top with a clasp.
+	fill(img, roundRect(3.5, 12, 28.5, 16.5, 1.5), (x, y) => (y < 13.6 ? GOLD_L : y > 15 ? GOLD_D : GOLD));
+	fill(img, rect(14.2, 15.5, 17.8, 20), CLASP);
+	fill(img, circle(16, 19.6, 1.3), GOLD);
+	return img;
+}
+
 // ---- Output ----------------------------------------------------------------
 
 const ROOT = path.join(__dirname, '..');
 const ICONS = {
 	nordicberries: nordicBerries,
 	quietpets: quietPets,
+	potionbag: potionBag,
 };
 
 for (const [mod, draw] of Object.entries(ICONS)) {

@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import java.util.Optional;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Inventory;
@@ -16,6 +17,7 @@ import org.jspecify.annotations.Nullable;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -66,6 +68,13 @@ public class PotionBagItem extends Item {
 			});
 		}
 		return InteractionResult.SUCCESS;
+	}
+
+	/** The grid of potions shown in the tooltip. An empty bag has no picture. */
+	@Override
+	public Optional<TooltipComponent> getTooltipImage(ItemStack itemStack) {
+		PotionBagContents contents = getContents(itemStack);
+		return contents.isEmpty() ? Optional.empty() : Optional.of(new PotionBagTooltip(contents));
 	}
 
 	/** The bag is on the cursor and was clicked onto a slot. {@code self} is the bag, the slot holds the other item. */

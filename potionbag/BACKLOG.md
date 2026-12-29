@@ -10,10 +10,12 @@ Milestones approved by the product owner (see the plan in [`../ideas/potion_bag.
 6. **Milk potion** (Milestone 5). Effect, potion, translations and the five brewing recipes. Done, tested.
 7. **Brushing loot** (Milestone 6). The milk potion as a rare find in the six brushing tables. Built.
 8. **Drinking delay** (Milestone 7). Quick drink takes about 1.6 seconds with the drinking sound, cancelled by damage. Done, tested.
-9. **Tooltip grid and polish** (Milestone 8). Contents grid in the tooltip, sounds, translations, mod icon, balance review.
+9. **Tooltip grid and polish** (Milestone 8). Tooltip with a potion grid and the quick-key potions, mod icon, translation check and balance notes. Built.
 10. **Multiplayer test and balance** (Milestone 9). Deferred until requested.
 
 ## Proposed
+
+- A Swedish translation (`sv_se.json`) of all three mods, if wanted.
 
 - Revisit how the compact pile order feels (piles shift when one is picked up, and a pile put on an empty cell goes last). The product owner wants to see it with the quick keys first.
 

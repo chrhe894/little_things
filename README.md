@@ -10,7 +10,7 @@ All code is written and maintained with AI assistance. The product owner approve
 |---|---|---|---|
 | [`nordicberries/`](nordicberries/README.md) | Nordic Berries: blueberries, lingonberries, dyes, soups, world generation | Server and client | Feature complete, tested |
 | [`quietpets/`](quietpets/README.md) | Quiet Pets: locally mute noisy tamed cats and wolves | Client only | Feature complete, multiplayer test deferred |
-| [`potionbag/`](potionbag/README.md) | Potion Bag: leather bag with 16 potion slots, quick drink and quick throw | Server and client | In development (all features built, quick keys in testing, polish next) |
+| [`potionbag/`](potionbag/README.md) | Potion Bag: leather bag with 16 potion slots, quick drink and quick throw | Server and client | Feature complete, final tests in progress (multiplayer test deferred) |
 
 ## Documentation convention
 

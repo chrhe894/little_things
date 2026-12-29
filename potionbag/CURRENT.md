@@ -2,7 +2,7 @@
 
 ## Focus
 
-Milestones 0 to 5 and 7 are done and tested. Milestone 6 (brushing loot) is built and waiting for the product owner's test. Milestone 8 (tooltip grid and polish) is next.
+Milestones 0 to 5 and 7 are done and tested. Milestones 6 (brushing loot) and 8 (tooltip grid and polish) are built and waiting for tests. Milestone 9 (multiplayer test) is deferred.
 
 ## Status
 
@@ -16,7 +16,7 @@ Milestones 0 to 5 and 7 are done and tested. Milestone 6 (brushing loot) is buil
 | 5 | Milk potion: effect, potion, translations, brewing recipes | Done, tested |
 | 6 | Brushing loot: milk potion as a rare find (chances in [BACKLOG.md](BACKLOG.md)) | Built, not tested |
 | 7 | Drinking delay for quick drink (about 1.6 seconds, with the drinking sound) | Done, tested |
-| 8 | Tooltip grid and polish (translations, icon, balance review) | Not started |
+| 8 | Tooltip grid, mod icon, translation check, balance notes | Built, not tested |
 | 9 | Multiplayer test and balance | Deferred until requested |
 
 ## Approved decisions
@@ -51,6 +51,8 @@ Milestones 0 to 5 and 7 are done and tested. Milestone 6 (brushing loot) is buil
 25. The milk effect plays a sound when it clears effects: the zombie villager "converted" sound (the finished cure), at volume 0.8, only when at least one effect was removed. Vanilla has no such sound. It is a single constant in `MilkMobEffect` and easy to change.
 26. Brushing loot: the milk potion (drinkable) is one extra entry in the existing pool of six vanilla brushing tables, not a separate pool, because a brushing table yields one item and the game uses only the first and logs a warning if there are more. Each entry also has a chance check of its own, so the final chances match the approved ones (desert well 8%, desert pyramid 6%, trail ruins rare 10%, trail ruins common 4%, ocean ruins 4%). Only the vanilla tables are changed.
 27. The bag recipe appears in the recipe book when the player has a **brewing stand** in the inventory, **or** a milk potion (drinkable, splash or lingering), whichever happens first (a vanilla-style recipe unlock). The milk potion is the other way in, because it can be found while brushing before a brewing stand exists. This does not lock crafting: anyone who knows the recipe can still craft the bag, as with all vanilla recipes. A game rule (limited crafting) would lock it, but is off by default. Dragon's breath is a normal stackable item in vanilla, not a potion, so the bag does not accept it.
+28. The bag's tooltip has a summary line, then "Quick drink: ..." and "Quick throw: ..." lines naming the potions the keys would use, then a grid of the piles with their counts (4 columns, like the screen). The old text line for every pile is gone because the grid shows the contents. An empty bag shows only the summary.
+29. The mod icon (a bag with two bottles on purple) is a placeholder made by `tools/generate_icons.js`. Replace `assets/potionbag/icon.png` with your own art at any time.
 
 ## Technical notes
 
@@ -95,6 +97,28 @@ The drinking delay with the vanilla drinking sound works, and so do the sounds i
 ## How to test the recipe unlock
 
 Use a new survival world (or run `/advancement revoke @s everything` and `/recipe take @s *` in a world where you have the recipe). Open the recipe book: the Potion Bag must not be listed. Pick up or craft a brewing stand (`/give @s brewing_stand`): the recipe unlocks, with the usual toast and a new entry in the recipe book. Repeat in another new world with a milk potion instead (`/give @s potion[potion_contents={potion:"potionbag:milk"}]`, also with `splash_potion` and `lingering_potion`): it must unlock too, without a brewing stand. Also check that the bag can still be crafted by placing the pattern by hand.
+
+## How to test Milestone 8
+
+Start with `./run.sh potionbag --dev` or `./run.sh potionbag`, with a bag that holds several piles of different potions (drinkable, splash and lingering, some with counts above 1).
+
+1. Hover the bag in your inventory. The tooltip shows the summary, a "Quick drink:" line, a "Quick throw:" line (only if the bag holds such a potion) and below them a grid with the potions and their counts. The grid grows by rows: 1 to 4.
+2. Hover an **empty** bag: only the summary line, no grid.
+3. Open the bag screen and swap two piles so a different drinkable pile is first. The tooltip's "Quick drink:" line must now name that potion. Same for "Quick throw:".
+4. Check the grid in other places that show item tooltips, for example in the creative inventory and with the bag in a chest.
+5. Look for untranslated text (a line like `item.potionbag...`) in the tooltip, under Options, Controls ("Potion Bag" category), and in the action bar messages ("No drinkable potion in the bag", "Drinking interrupted").
+6. The mod icon shows in a mod list such as Mod Menu if you have one installed. It does not show in the plain game.
+7. Check the log (`potionbag/run/logs/latest.log`) for errors about the tooltip.
+
+## Balance notes (player versus player)
+
+These are observations for the product owner to decide on, not changes.
+
+- **Speed:** a drink takes 1.6 seconds, like vanilla, and any damage cancels it. A throw is instant. Both share a 3 second cooldown. So the bag saves inventory management and switching, not drinking time.
+- **Throwing is the stronger key:** an instant throw of a splash potion every 3 seconds is faster than switching to the potion by hand. If that is too strong in fights, options are a longer cooldown for throws, or a short wind-up like the drink.
+- **Milk:** a splash or lingering milk potion strips an enemy's buffs, and drinking one removes your own. It is the intended counter to buff stacking, and it can also be carried in the bag.
+- **Capacity:** 256 potions is a lot, but they must be brewed first. The recipe needs gold and leather and appears after a brewing stand or a milk potion.
+- **Open point:** the cooldown is a constant (60 ticks) in `QuickUse`. A server setting for it is in the backlog.
 
 ## How to test Milestone 6
 

@@ -1,7 +1,8 @@
 {
   "item.potionbag.potion_bag": "Potion Bag",
   "item.potionbag.potion_bag.summary": "%s potions in %s of %s slots",
-  "item.potionbag.potion_bag.slot": "%sx %s",
+  "item.potionbag.potion_bag.quick_drink": "Quick drink: %s",
+  "item.potionbag.potion_bag.quick_throw": "Quick throw: %s",
   "key.category.potionbag.potion_bag": "Potion Bag",
   "key.potionbag.quick_drink": "Quick drink from the potion bag",
   "key.potionbag.quick_throw": "Quick throw from the potion bag",

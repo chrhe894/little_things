@@ -193,8 +193,17 @@ public final class PotionBagContents implements TooltipProvider {
 	@Override
 	public void addToTooltip(Item.TooltipContext context, Consumer<Component> consumer, TooltipFlag flag, DataComponentGetter components) {
 		consumer.accept(Component.translatable("item.potionbag.potion_bag.summary", this.potionCount(), this.slotCount(), MAX_SLOTS).withStyle(ChatFormatting.GRAY));
-		for (ItemStackTemplate slot : this.slots) {
-			consumer.accept(Component.translatable("item.potionbag.potion_bag.slot", slot.count(), potionOf(slot).getHoverName()).withStyle(ChatFormatting.DARK_GRAY));
+
+		// The potions the quick keys would use right now. The grid under the text shows everything in the bag.
+		int firstDrinkable = this.firstSlotWhere(PotionBagContents::isDrinkable);
+		if (firstDrinkable >= 0) {
+			consumer.accept(Component.translatable("item.potionbag.potion_bag.quick_drink", potionOf(this.slots.get(firstDrinkable)).getHoverName())
+				.withStyle(ChatFormatting.DARK_GRAY));
+		}
+		int firstThrowable = this.firstSlotWhere(PotionBagContents::isThrowable);
+		if (firstThrowable >= 0) {
+			consumer.accept(Component.translatable("item.potionbag.potion_bag.quick_throw", potionOf(this.slots.get(firstThrowable)).getHoverName())
+				.withStyle(ChatFormatting.DARK_GRAY));
 		}
 	}
 
