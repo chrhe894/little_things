@@ -2,7 +2,6 @@ package io.github.chrhe894.cardalbums.client;
 
 import io.github.chrhe894.cardalbums.card.Album;
 import io.github.chrhe894.cardalbums.card.AlbumContents;
-import io.github.chrhe894.cardalbums.item.AlbumItem;
 import io.github.chrhe894.cardalbums.network.AlbumActionPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -60,6 +59,7 @@ public class AlbumScreen extends Screen {
 	private static final int COLOR_SLOT = 0xFFE8DCC0;
 	private static final int COLOR_SLOT_FOUND = 0xFFFBF5E6;
 	private static final int COLOR_FADE = 0xB0E8DCC0;
+	private static final int COLOR_GHOST = 0x9AB4B0A8;
 	private static final int COLOR_HOVER = 0x30FFFFFF;
 
 	/** One page: a heading and up to nine cards. */
@@ -69,7 +69,7 @@ public class AlbumScreen extends Screen {
 	private final Album album;
 	private final InteractionHand hand;
 	private final List<Page> pages = new ArrayList<>();
-	private final MobPortraits portraits = new MobPortraits();
+	private final MobPortraits portraits = MobPortraits.shared();
 	/** The left page of the open spread (always even). */
 	private int spread;
 	private PageButton forward;
@@ -222,6 +222,10 @@ public class AlbumScreen extends Screen {
 				drawn = this.portraits.draw(graphics, type, px0, py0, px1, py1, found);
 			}
 		}
+		if (drawn && !found) {
+			// Washed out towards grey, so a mob not in the album looks dim and nearly colourless.
+			graphics.fill(px0, py0, px1, py1, COLOR_GHOST);
+		}
 		if (!drawn) {
 			ItemStack picture = picture(card);
 			int ix = (px0 + px1) / 2 - 8;
@@ -307,17 +311,10 @@ public class AlbumScreen extends Screen {
 		ClientPlayNetworking.send(new AlbumActionPayload(this.hand == InteractionHand.OFF_HAND, action, card));
 	}
 
-	/** The cards in the album the screen was opened from, read from the hand every frame so changes show at once. */
+	/** The cards the player has put into albums (they belong to the player, so every copy of the album shows them). */
 	private AlbumContents contents() {
 		Minecraft minecraft = Minecraft.getInstance();
-		if (minecraft.player == null) {
-			return AlbumContents.EMPTY;
-		}
-		ItemStack stack = minecraft.player.getItemInHand(this.hand);
-		if (stack.getItem() instanceof AlbumItem albumItem && albumItem.album() == this.album) {
-			return AlbumItem.contents(stack);
-		}
-		return AlbumContents.EMPTY;
+		return minecraft.player == null ? AlbumContents.EMPTY : CardRecords.placed(minecraft.player);
 	}
 
 	/** How many times the player killed this mob or ate this food, from the vanilla statistics (also before the mod). */

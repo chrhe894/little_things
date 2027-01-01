@@ -10,7 +10,6 @@ The milestones come from the specification, [`../ideas/collection_albums.md`](..
 8. **Polish** (Milestone 7). Built, English only.
 9. **Multiplayer test** (Milestone 8). Deferred.
 ## Proposed
-- A 3D mob on the card icon in the inventory as well.
 - More albums: biomes visited, fish caught, potions brewed, animals bred.
 - A small reward when a page is full.
 - Translations, for example Swedish.

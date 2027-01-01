@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 public class CardAlbumsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		CardIcons.init();
 		ClientHooks.setAlbumOpener((album, hand) -> Minecraft.getInstance().gui.setScreen(new AlbumScreen(album, hand)));
 	}
 }

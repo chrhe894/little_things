@@ -2,7 +2,7 @@
 
 ## Focus
 
-Milestones 0 to 6 are built. 0 and 1 (the skeleton and the bar) are tested. 2 to 6 (scoring engine, falling, light, mob perimeter, special mobs) are in play-testing. The bar follows the engine; `/dangerindicator set` holds a test value, `/dangerindicator explain` shows the factors, and the play log is written to latest.log.
+Milestones 0 to 6, 8 and 11 are built (7, the Nether kit, is left for later at the product owner's request). 0 and 1 are tested; the rest is in play-testing. `/dangerindicator explain`, `/dangerindicator home` and the play log in latest.log help with tuning.
 
 ## Status
 
@@ -16,10 +16,10 @@ Milestones 0 to 6 are built. 0 and 1 (the skeleton and the bar) are tested. 2 to
 | 5 | Mob perimeter | Built, not tested in game |
 | 6 | Special mobs | Built, not tested in game |
 | 7 | The Nether kit | Not started |
-| 8 | Home and the hardcore profile | Not started |
+| 8 | Home and the hardcore profile | Built, not tested in game |
 | 9 | Sound awareness | Not started |
 | 10 | Death recap in chat | Not started |
-| 11 | Closed base | Not started |
+| 11 | Closed base | Built, not tested in game |
 | 12 | Settings, tuning and translations | Not started |
 
 ## Decisions
@@ -108,5 +108,21 @@ Rules in `engine/SpecialMobs.java`, fed by `MobScanner` (it now looks out to 64 
 - Ghasts and piglins come with the Nether kit (milestone 7).
 ### How to test
 `/summon creeper ~4 ~ ~` (the bar jumps), put on a diamond chestplate and summon again (lower). `/summon enderman ~10 ~ ~` and look at its head (the bar rises, it is angry); with a carved pumpkin on your head it stays low. `/summon skeleton ~15 ~ ~` in the open at night (the bar rises when it draws), and stand behind a shield or a block (lower). `/summon warden ~15 ~ ~` (hard to test, use creative). Check each with `/dangerindicator explain`.
+## Home and closed base (Milestones 8 and 11)
+**Home** (`HomeTracker`). The client does not know the respawn point, so the mod follows it: when the server sends "Respawn point set" the home becomes the nearest bed or respawn anchor within 6 blocks of you (or your own position if none is found). When the game says the respawn block is gone (a small mixin on the game event), the bed is forgotten. With no bed, the world spawn is the home. The bed is saved per world in `config/dangerindicator_homes.json`, so it is remembered after a restart. A home counts in its own dimension only. Within 32 blocks of the home, the lit surroundings (dark share within 32 blocks) work like the light around you, and the better of the two counts.
+**Closed base** (`ClosedBaseScanner`). From where you stand it spreads over every place a zombie could walk: one block up, any drop up to 32 blocks, not through walls, doors, fences, water or lava (150 places per tick). If it reaches 64 blocks away or a part of the world that is not loaded, the area is open. If it runs out of places, the area is closed. It starts again every 10 seconds, and after 2 seconds when you walk out of the measured area. A closed area removes up to 0.9 of the risk from mobs that walk, but only as much as the area is lit inside: 0.9 x (1 - dark share inside). Spiders, phantoms and blazes are in their own factor (`mobs_other`) that a base does not lower.
+Approximations to check: stairs and slabs count as solid blocks and can make a base look closed when a mob could climb them; an open door counts as a wall in the same way a closed one does only when it has a collision box. `/dangerindicator home` prints the home and whether the base is closed.
+### How to test
+1. Sleep in a bed ("Respawn point set" appears). `/dangerindicator home` shows the bed position. Break the bed and respawn (`/kill`): it says the bed is gone and the home goes back to the world spawn.
+2. Build a house with a 2 block wall and a door, light it inside, and stand in it at night with zombies outside (`/summon zombie` outside the wall, 10 blocks away, visible through a window). `/dangerindicator home` should say closed, and the `mobs` factor in `explain` drops by up to 90 percent. Open a gap in the wall: it should say no after a couple of seconds.
+3. Put a spider (`/summon spider`) outside the wall: `mobs_other` is not lowered.
+4. Stand near the bed with torches around it: with the surroundings lit, the `mobs` factor drops, also when you stand a bit away from the torches but within 32 blocks of the bed.
+The play log now has `home=near(dark share)|far` and `closed=yes(dark share)|no` on every line.
+The rules of the hardcore profile are all in the engine already (armor and weapon in caves, falls, light, closed base, creeper and blast protection). The Nether and bastion rules, the bed risk and food come with milestone 7.
+## Changes after the second play test
+- **Armor weighted by armor points.** Helmet 2, chestplate 6, leggings 5, boots 2 (out of 15), as iron armor in the game. The chestplate lowers the bar most. Full sets give the same score as before.
+- **Hole in the roof** (`open_roof`). The closed base search also counts how much of the area can see the sky. At night on the surface, a closed base open to the sky adds up to 25 (the open share times 4, capped at 1: a 3 by 3 hole in a small house gives about 10). Armor, weapon, bow and shield lower it.
+- **Dark ledges above** (`dark_above`, `DarkAboveScanner`). When you are 8 or more blocks below the land around (two of four points 12 blocks away), every third column within 12 blocks is checked straight up from 4 to 16 blocks: a dark block top with room for a mob counts as a dark ledge. Each adds 6, up to 35. Lighting the ledges or closing the shaft removes it. Works in caves and in ravines. Leaves and roofs on flat land do not count. The play log shows `ledges=N`.
+- **Light and closed base lower the background** of the surface and underground (night 30 goes to about 3 in a lit, closed house). Low blocks (carpets, pressure plates, slabs) no longer count as walls in the closed base search.
 ## Next step
-Milestone 7 (the Nether kit): bow, gold armor, food, diamond armor in bastions and fortresses, and the bed risk.
+Milestone 7 (the Nether kit), then 9 (sound awareness), 10 (death recap) and 12 (settings).

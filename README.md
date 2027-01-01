@@ -11,7 +11,8 @@ All code is written and maintained with AI assistance. The product owner approve
 | [`nordicberries/`](nordicberries/README.md) | Nordic Berries: blueberries, lingonberries, dyes, soups, world generation | Server and client | Feature complete, tested |
 | [`quietpets/`](quietpets/README.md) | Quiet Pets: locally mute noisy tamed cats and wolves | Client only | Feature complete, multiplayer test deferred |
 | [`potionbag/`](potionbag/README.md) | Potion Bag: leather bag with 16 potion slots, quick drink and quick throw | Server and client | Feature complete, being verified while playing (multiplayer test deferred) |
-| [`dangerindicator/`](dangerindicator/README.md) | Danger Indicator: a bar under the boss bars that shows how dangerous the situation is | Client only | In development (milestones 0 to 6 built: the bar, scoring, falling, light, mobs and special mobs) |
+| [`dangerindicator/`](dangerindicator/README.md) | Danger Indicator: a bar under the boss bars that shows how dangerous the situation is | Client only | In development (milestones 0 to 6, 8 and 11 built: the bar, scoring, falling, light, mobs, home and closed base) |
+| [`cardalbums/`](cardalbums/README.md) | Card Albums: cards for the mobs killed and the foods eaten, kept in book-like albums (Bestiary, Pantry) | Server and client | In development (milestones 0 to 7 built, being verified while playing; multiplayer test deferred) |
 
 ## Planned mods
 
@@ -20,7 +21,6 @@ These are not started. Each has a specification in [`ideas/`](ideas/).
 | Idea | Side | Status |
 |---|---|---|
 | [Standing Mirror](ideas/standing_mirror.md): a photo-booth style mirror that shows your reflection within 4 blocks, with blue lips after blueberries | Server and client | Specified, starts with a time-boxed rendering experiment |
-| [Collection Albums](ideas/collection_albums.md): albums with cards for the mobs killed, food eaten and animals bred | Client, or server and client | Idea with research notes, scope not decided |
 | Chest Sorting and other rough ideas, see [ideas.md](ideas/ideas.md) | | Rough ideas |
 
 ## Documentation convention
@@ -55,10 +55,11 @@ Run from the repository root.
 | Task | Command |
 |---|---|
 | Build all mods | `./gradlew build` |
-| Start the dev client | `./run.sh` (Nordic Berries), `./run.sh quietpets`, `./run.sh potionbag` or `./run.sh dangerindicator` |
+| Start the dev client | `./run.sh` (Nordic Berries), `./run.sh quietpets`, `./run.sh potionbag`, `./run.sh dangerindicator` or `./run.sh cardalbums` |
 | Start the dev client in the survival test world | add `--dev`, for example `./run.sh potionbag --dev` |
 | Start with more than one mod | add `--with`, for example `./run.sh dangerindicator --dev --with potionbag`. The other mods are built and their jars copied into the main mod's `run/mods/` as `extra-<mod>.jar`. The world is the main mod's world, and a run without `--with` removes the copies again |
 | Regenerate placeholder textures | `node tools/generate_textures.js` |
+| Regenerate the Card Albums card model and frames | `node tools/generate_cards.js <vanilla assets folder>` (the `assets` folder of the unzipped Minecraft client jar) |
 | Regenerate placeholder mod icons | `node tools/generate_icons.js` |
 | Regenerate the Potion Bag screen texture | `node tools/generate_gui.js` |
  The world folder must be called exactly that; a world made with another name opens from the world list.
@@ -83,6 +84,7 @@ little_things/
   quietpets/                                         mod
   potionbag/                                         mod
   dangerindicator/                                   mod
+  cardalbums/                                        mod
 ```
 
 A mod is added to the build by listing it in `settings.gradle` with `include '<folder>'`.

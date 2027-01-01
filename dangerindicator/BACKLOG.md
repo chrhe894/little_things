@@ -10,10 +10,10 @@ The milestones come from the specification, [`../ideas/danger_indicator.md`](../
 6. **Mob perimeter** (Milestone 5). Built, not tested in game. Night and mob weights and closeness, lowered by armor and light. Phantoms counted when seen or heard.
 7. **Special mobs** (Milestone 6). Built, not tested in game. Creeper (with blast protection), enderman, warden and ranged attackers.
 8. **The Nether kit** (Milestone 7). Bow, gold armor, food, diamond armor in bastions and fortresses, and the bed risk.
-9. **Home and the hardcore profile** (Milestone 8). Home follows the "Respawn point set" message, with the world spawn as fallback.
+9. **Home and the hardcore profile** (Milestone 8). Built, not tested in game. Home follows the "Respawn point set" message, with the world spawn as fallback.
 10. **Sound awareness** (Milestone 9). Hostile mob sounds raise the danger, also through walls.
 11. **Death recap** (Milestone 10). A list of the factors that led to the death, in chat, with the missing protection.
-12. **Closed base** (Milestone 11). The walkable area check, updated every 10 seconds, and the cheaper ring check.
+12. **Closed base** (Milestone 11). Built, not tested in game. The walkable area check, updated every 10 seconds, and the cheaper ring check.
 13. **Settings, tuning and translations** (Milestone 12).
 
 ## Proposed

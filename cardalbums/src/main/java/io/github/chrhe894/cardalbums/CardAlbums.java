@@ -4,6 +4,7 @@ import io.github.chrhe894.cardalbums.card.CardGiver;
 import io.github.chrhe894.cardalbums.command.CardCommand;
 import io.github.chrhe894.cardalbums.network.AlbumNetworking;
 import io.github.chrhe894.cardalbums.record.CardRecords;
+import io.github.chrhe894.cardalbums.record.KeptAlbums;
 import io.github.chrhe894.cardalbums.registry.ModComponents;
 import io.github.chrhe894.cardalbums.registry.ModItems;
 import net.fabricmc.api.ModInitializer;
@@ -20,6 +21,7 @@ public class CardAlbums implements ModInitializer {
 		ModComponents.init();
 		ModItems.init();
 		CardRecords.init();
+		KeptAlbums.init();
 		CardGiver.init();
 		AlbumNetworking.init();
 		CardCommand.init();

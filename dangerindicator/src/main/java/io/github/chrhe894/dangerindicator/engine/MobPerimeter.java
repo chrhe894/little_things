@@ -81,9 +81,28 @@ public final class MobPerimeter {
 	 * The exposure from 0 to 100. Phantoms count half as much when there is a roof above the player.
 	 */
 	public static double exposure(List<Sighting> mobs, boolean roofAbove) {
+		return exposure(mobs, roofAbove, Group.ALL);
+	}
+
+	/** Which mobs to count: all of them, those that walk, or those that climb, fly or teleport. */
+	public enum Group {
+		ALL,
+		GROUND,
+		OTHER
+	}
+
+	/** Mobs a wall stops. Spiders climb, phantoms and blazes fly, and the rest of the unusual ones are left in OTHER. */
+	public static boolean isGroundBound(String type) {
+		return !(SPIDERS.contains(type) || type.equals("phantom") || type.equals("blaze") || type.equals("vex") || type.equals("breeze"));
+	}
+
+	public static double exposure(List<Sighting> mobs, boolean roofAbove, Group group) {
 		double sum = 0.0;
 		for (Sighting mob : mobs) {
 			double weight = weight(mob.type());
+			if (group != Group.ALL && (group == Group.GROUND) != isGroundBound(mob.type())) {
+				continue;
+			}
 			if (weight <= 0.0 || mob.distance() > RANGE) {
 				continue;
 			}

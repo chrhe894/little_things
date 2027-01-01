@@ -4,21 +4,14 @@ import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Consumer;
-import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponentGetter;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipProvider;
 
 /**
- * The cards stored in one album, as card keys. An album holds at most one card of each kind. It never changes in place;
+ * Cards put into albums, as card keys, at most one of each kind. Used for the player's placed cards. It never changes in place;
  * every change makes a new value, as item components must.
  */
-public record AlbumContents(List<String> cards) implements TooltipProvider {
+public record AlbumContents(List<String> cards) {
 	public static final AlbumContents EMPTY = new AlbumContents(List.of());
 	public static final Codec<AlbumContents> CODEC = Codec.STRING.listOf().xmap(AlbumContents::new, AlbumContents::cards);
 	public static final StreamCodec<ByteBuf, AlbumContents> STREAM_CODEC =
@@ -59,8 +52,8 @@ public record AlbumContents(List<String> cards) implements TooltipProvider {
 		return ids;
 	}
 
-	@Override
-	public void addToTooltip(Item.TooltipContext context, Consumer<Component> consumer, TooltipFlag flag, DataComponentGetter components) {
-		consumer.accept(Component.translatable("item.cardalbums.album.count", cards.size()).withStyle(ChatFormatting.GRAY));
+	/** The number of cards of one album. */
+	public long count(Album album) {
+		return ids().stream().filter(card -> card.album() == album).count();
 	}
 }

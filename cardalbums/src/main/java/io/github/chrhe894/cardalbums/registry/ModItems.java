@@ -18,9 +18,9 @@ public final class ModItems {
 	public static final Item CARD = register("card", CardItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
 
 	/** The red album for the mob cards. */
-	public static final Item BESTIARY = register("bestiary", props -> new AlbumItem(Album.BESTIARY, props), new Item.Properties().stacksTo(1).component(ModComponents.ALBUM_CONTENTS, io.github.chrhe894.cardalbums.card.AlbumContents.EMPTY));
+	public static final Item BESTIARY = register("bestiary", props -> new AlbumItem(Album.BESTIARY, props), new Item.Properties().stacksTo(1));
 	/** The green album for the food cards. */
-	public static final Item PANTRY = register("pantry", props -> new AlbumItem(Album.PANTRY, props), new Item.Properties().stacksTo(1).component(ModComponents.ALBUM_CONTENTS, io.github.chrhe894.cardalbums.card.AlbumContents.EMPTY));
+	public static final Item PANTRY = register("pantry", props -> new AlbumItem(Album.PANTRY, props), new Item.Properties().stacksTo(1));
 
 	private ModItems() {
 	}

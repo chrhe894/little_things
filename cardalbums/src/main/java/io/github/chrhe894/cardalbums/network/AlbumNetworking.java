@@ -4,7 +4,7 @@ import io.github.chrhe894.cardalbums.card.AlbumContents;
 import io.github.chrhe894.cardalbums.card.CardId;
 import io.github.chrhe894.cardalbums.item.AlbumItem;
 import io.github.chrhe894.cardalbums.item.CardItem;
-import io.github.chrhe894.cardalbums.registry.ModComponents;
+import io.github.chrhe894.cardalbums.record.CardRecords;
 import io.github.chrhe894.cardalbums.registry.ModItems;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -35,7 +35,7 @@ public final class AlbumNetworking {
 			for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
 				ItemStack stack = inventory.getItem(slot);
 				// A stack of several identical cards gives one; the rest stay in the inventory.
-				if (!stack.isEmpty() && stack != albumStack && albumItem.insertFrom(albumStack, stack, player)) {
+				if (!stack.isEmpty() && albumItem.insertFrom(player, stack)) {
 					any = true;
 				}
 			}
@@ -44,11 +44,11 @@ public final class AlbumNetworking {
 			}
 		} else if (payload.action() == AlbumActionPayload.TAKE_OUT) {
 			CardId card = CardId.parse(payload.card());
-			AlbumContents contents = AlbumItem.contents(albumStack);
-			if (card == null || !contents.contains(card)) {
+			AlbumContents placed = CardRecords.placed(player);
+			if (card == null || card.album() != albumItem.album() || !placed.contains(card)) {
 				return;
 			}
-			albumStack.set(ModComponents.ALBUM_CONTENTS, contents.without(card));
+			CardRecords.setPlaced(player, placed.without(card));
 			player.getInventory().placeItemBackInInventory(CardItem.create(ModItems.CARD, card), Prediction.SERVER_ONLY);
 			AlbumItem.playCardSound(player);
 		}

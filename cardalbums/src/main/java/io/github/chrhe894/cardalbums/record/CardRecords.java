@@ -1,6 +1,7 @@
 package io.github.chrhe894.cardalbums.record;
 
 import io.github.chrhe894.cardalbums.CardAlbums;
+import io.github.chrhe894.cardalbums.card.AlbumContents;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -19,6 +20,16 @@ public final class CardRecords {
 			.syncWith(CardRecord.STREAM_CODEC, AttachmentSyncPredicate.targetOnly())
 	);
 
+	/**
+	 * The cards the player has put into albums, for both albums. They belong to the player, not to an album item: every
+	 * Bestiary (or Pantry) the player opens shows the same cards, and they are safe when an album is lost or the player dies.
+	 */
+	public static final AttachmentType<AlbumContents> PLACED = AttachmentRegistry.create(
+		Identifier.fromNamespaceAndPath(CardAlbums.MOD_ID, "placed"),
+		builder -> builder.persistent(AlbumContents.CODEC).copyOnDeath().initializer(() -> AlbumContents.EMPTY)
+			.syncWith(AlbumContents.STREAM_CODEC, AttachmentSyncPredicate.targetOnly())
+	);
+
 	private CardRecords() {
 	}
 
@@ -29,6 +40,15 @@ public final class CardRecords {
 	/** The record of any player, also the local player on the client (which gets its own record from the server). */
 	public static CardRecord of(net.minecraft.world.entity.player.Player player) {
 		return player.getAttachedOrElse(RECORD, CardRecord.EMPTY);
+	}
+
+	/** The cards the player has put into albums (also on the client, for the local player). */
+	public static AlbumContents placed(net.minecraft.world.entity.player.Player player) {
+		return player.getAttachedOrElse(PLACED, AlbumContents.EMPTY);
+	}
+
+	public static void setPlaced(ServerPlayer player, AlbumContents placed) {
+		player.setAttached(PLACED, placed);
 	}
 
 	public static CardRecord get(ServerPlayer player) {

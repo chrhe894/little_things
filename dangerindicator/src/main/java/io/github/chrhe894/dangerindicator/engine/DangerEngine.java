@@ -28,6 +28,12 @@ public final class DangerEngine {
 		double bowProtection = hasUsableBow(s) ? Tuning.BOW_PROTECTION : 0.0;
 		double shieldProtection = s.hasShield ? Tuning.SHIELD_PROTECTION : 0.0;
 
+		// Light: the dark share around the player, or around the home when the player is near it. The better one counts.
+		double darkest = s.nearHome ? Math.min(s.darkShare, s.homeDarkShare) : s.darkShare;
+		double lightProtection = Tuning.LIGHT_PROTECTION * (1.0 - Math.clamp(darkest, 0.0, 1.0));
+		// A closed and lit base stops the mobs that walk. Spiders, phantoms and the like are not stopped by it.
+		double closedBase = s.baseClosed ? Tuning.CLOSED_BASE_PROTECTION * (1.0 - Math.clamp(s.baseDarkShare, 0.0, 1.0)) : 0.0;
+
 		List<Factor> factors = new ArrayList<>();
 
 		// Layer 1: the background. Armor lowers it, and full netherite with Protection IV removes it.
@@ -35,18 +41,28 @@ public final class DangerEngine {
 		if (s.thunder && s.place.isSurface()) {
 			background += Tuning.THUNDER_BONUS;
 		}
-		double backgroundLeft = background * (1.0 - armorProtection);
+		// Light and a closed base lower the danger of the whole place (the night, the cave), not only single hazards.
+		double placeProtection = s.place.isSurface() || s.place.isUnderground() ? Protection.combine(lightProtection, closedBase) : 0.0;
+		double backgroundLeft = background * (1.0 - armorProtection) * (1.0 - placeProtection);
 		factors.add(new Factor("background", backgroundLeft, background));
 
 		// Layer 2: the hazards, each with its own protection.
 		double remaining = 1.0 - backgroundLeft / 100.0;
 
-		double lightProtection = Tuning.LIGHT_PROTECTION * (1.0 - Math.clamp(s.darkShare, 0.0, 1.0));
 		double combatProtection = Protection.combine(
 			armorProtection, weaponProtection, bowProtection, shieldProtection, lightProtection
 		);
 		remaining *= add(factors, "dark_cave", darkCave(s), combatProtection, vulnerability);
-		remaining *= add(factors, "mobs", MobPerimeter.exposure(s.mobs, s.roofAbove), combatProtection, vulnerability);
+		double groundProtection = Protection.combine(armorProtection, weaponProtection, bowProtection, shieldProtection, lightProtection, closedBase);
+		remaining *= add(factors, "mobs", MobPerimeter.exposure(s.mobs, s.roofAbove, MobPerimeter.Group.GROUND), groundProtection, vulnerability);
+		// A closed base with a hole in the roof: at night spiders and phantoms get in.
+		double openRoof = s.baseClosed && s.place == Place.SURFACE_NIGHT
+			? Tuning.OPEN_ROOF_RISK * Math.min(1.0, Tuning.OPEN_ROOF_GAIN * Math.clamp(s.baseOpenSky, 0.0, 1.0)) : 0.0;
+		remaining *= add(factors, "open_roof", openRoof, handsOnProtection(armorProtection, weaponProtection, bowProtection, shieldProtection), vulnerability);
+		// Dark ledges above in a cave or a ravine: a mob can spawn there and drop down behind the player.
+		double darkAbove = Math.min(Tuning.DARK_LEDGE_CAP, s.darkLedgesAbove * Tuning.DARK_LEDGE_RISK);
+		remaining *= add(factors, "dark_above", darkAbove, handsOnProtection(armorProtection, weaponProtection, bowProtection, shieldProtection), vulnerability);
+		remaining *= add(factors, "mobs_other", MobPerimeter.exposure(s.mobs, s.roofAbove, MobPerimeter.Group.OTHER), combatProtection, vulnerability);
 
 		// The special mobs. Light does not help against a mob that is already here, so it is left out.
 		double handsOn = Protection.combine(armorProtection, weaponProtection, bowProtection, shieldProtection);
@@ -111,6 +127,10 @@ public final class DangerEngine {
 		}
 		factors.add(new Factor("fall", risk, Math.min(100.0, exposure * vulnerability)));
 		return 1.0 - risk / 100.0;
+	}
+
+	private static double handsOnProtection(double armor, double weapon, double bow, double shield) {
+		return Protection.combine(armor, weapon, bow, shield);
 	}
 
 	static boolean hasUsableBow(WorldSnapshot s) {

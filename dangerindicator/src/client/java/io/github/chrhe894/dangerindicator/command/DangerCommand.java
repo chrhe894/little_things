@@ -17,6 +17,7 @@ import net.minecraft.network.chat.Component;
  * /dangerindicator set 1..100   set the danger the bar moves to
  * /dangerindicator clear        back to the automatic scoring
  * /dangerindicator log on|off  write the score history to the game log (on by default)
+ * /dangerindicator home        print the home and whether the base around you is closed
  * /dangerindicator explain      print the score and its biggest factors (for testing)
  * /dangerindicator show|hide    show or hide the bar
  * </pre>
@@ -72,6 +73,10 @@ public final class DangerCommand {
 						return 1;
 					}))
 				)
+				.then(ClientCommands.literal("home").executes(context -> {
+					context.getSource().sendFeedback(Component.literal(updater.baseStatus(net.minecraft.client.Minecraft.getInstance())));
+					return 1;
+				}))
 				.then(ClientCommands.literal("explain").executes(context -> {
 					DangerResult result = updater.last();
 					if (result == null) {

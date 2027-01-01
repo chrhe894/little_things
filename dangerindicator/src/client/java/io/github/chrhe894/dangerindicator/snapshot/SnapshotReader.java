@@ -1,5 +1,6 @@
 package io.github.chrhe894.dangerindicator.snapshot;
 
+import io.github.chrhe894.dangerindicator.DangerIndicatorClient;
 import io.github.chrhe894.dangerindicator.engine.Place;
 import io.github.chrhe894.dangerindicator.engine.WorldSnapshot;
 import net.minecraft.core.BlockPos;
@@ -20,10 +21,31 @@ public final class SnapshotReader {
 	private static final int MOB_INTERVAL = 10;
 
 	private double darkShare = 1.0;
+	private int darkLedges;
 	private long lightTime = Long.MIN_VALUE / 2;
 	private java.util.List<io.github.chrhe894.dangerindicator.engine.MobPerimeter.Sighting> mobs = java.util.List.of();
 	private boolean roof;
 	private long mobTime = Long.MIN_VALUE / 2;
+	private final ClosedBaseScanner baseScanner = new ClosedBaseScanner();
+	private double homeDarkShare = 1.0;
+	private BlockPos lastHome;
+	private long homeTime = Long.MIN_VALUE / 2;
+	private static final int HOME_INTERVAL = 100;
+	private static final int NEAR_HOME = 32;
+
+	/** Advances the closed base search a little. Called every tick. */
+	public void tickBase(net.minecraft.client.player.LocalPlayer player, Level level) {
+		this.baseScanner.tick(level, player, level.getGameTime());
+	}
+
+	public boolean baseRunning() {
+		return this.baseScanner.isRunning();
+	}
+
+	/** Size of the last closed area, for the log. */
+	public int baseArea() {
+		return this.baseScanner.area();
+	}
 	/** Below the surface by at least this many blocks, with no sky light, counts as underground (a house does not). */
 	private static final int UNDERGROUND_DEPTH = 6;
 	private static final int LAVA_RADIUS = 3;
@@ -52,6 +74,7 @@ public final class SnapshotReader {
 		long now = level.getGameTime();
 		if (now - this.lightTime >= LIGHT_INTERVAL || now < this.lightTime) {
 			this.darkShare = LightSampler.darkShare(level, player);
+			this.darkLedges = DarkAboveScanner.darkLedges(level, player);
 			this.lightTime = now;
 		}
 		if (now - this.mobTime >= MOB_INTERVAL || now < this.mobTime) {
@@ -60,6 +83,25 @@ public final class SnapshotReader {
 			this.mobTime = now;
 		}
 		s.darkShare = this.darkShare;
+		s.darkLedgesAbove = this.darkLedges;
+
+		BlockPos home = DangerIndicatorClient.home().homeFor(level);
+		if (home != null) {
+			double dx = home.getX() - player.getX();
+			double dz = home.getZ() - player.getZ();
+			s.nearHome = dx * dx + dz * dz <= NEAR_HOME * NEAR_HOME;
+			if (s.nearHome) {
+				if (!home.equals(this.lastHome) || now - this.homeTime >= HOME_INTERVAL || now < this.homeTime) {
+					this.homeDarkShare = LightSampler.homeDarkShare(level, home);
+					this.lastHome = home;
+					this.homeTime = now;
+				}
+				s.homeDarkShare = this.homeDarkShare;
+			}
+		}
+		s.baseClosed = this.baseScanner.isClosed(pos);
+		s.baseDarkShare = this.baseScanner.darkShare();
+		s.baseOpenSky = s.baseClosed ? this.baseScanner.openSky() : 0.0;
 		s.mobs = this.mobs;
 		s.roofAbove = this.roof;
 

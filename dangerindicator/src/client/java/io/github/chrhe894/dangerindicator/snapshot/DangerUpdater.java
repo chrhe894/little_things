@@ -30,6 +30,19 @@ public final class DangerUpdater {
 		this.state = state;
 	}
 
+	/** A line about the home and the closed base search, for the test command. */
+	public String baseStatus(Minecraft minecraft) {
+		if (minecraft.level == null) {
+			return "not in a world";
+		}
+		var home = DangerIndicatorClient.home().homeFor(minecraft.level);
+		String where = home == null ? "none in this dimension" : home.getX() + " " + home.getY() + " " + home.getZ()
+			+ (DangerIndicatorClient.home().hasBed() ? " (bed)" : " (world spawn)");
+		int area = this.reader.baseArea();
+		return "home: " + where + ". Closed base: " + (area > 0 ? "yes, " + area + " places" : "no")
+			+ (this.reader.baseRunning() ? " (measuring)" : "");
+	}
+
 	/** The latest result, or null before the first check. */
 	public DangerResult last() {
 		return this.last;
@@ -45,6 +58,7 @@ public final class DangerUpdater {
 			return;
 		}
 		trackDamage(player);
+		this.reader.tickBase(player, minecraft.level);
 		if (this.state.isManual()) {
 			return;
 		}

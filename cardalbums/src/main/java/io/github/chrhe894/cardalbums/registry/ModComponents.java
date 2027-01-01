@@ -31,7 +31,10 @@ public final class ModComponents {
 			.build()
 	);
 
-	/** The cards in an album. */
+	/**
+	 * The cards in an album item, as stored by the first version. It is only read to move such cards to the player (see
+	 * AlbumItem.inventoryTick); it stays registered so that old albums still load.
+	 */
 	public static final DataComponentType<AlbumContents> ALBUM_CONTENTS = Registry.register(
 		BuiltInRegistries.DATA_COMPONENT_TYPE,
 		Identifier.fromNamespaceAndPath(CardAlbums.MOD_ID, "album_contents"),
@@ -46,6 +49,5 @@ public final class ModComponents {
 
 	public static void init() {
 		ItemComponentTooltipProviderRegistry.addLast(CARD);
-		ItemComponentTooltipProviderRegistry.addLast(ALBUM_CONTENTS);
 	}
 }

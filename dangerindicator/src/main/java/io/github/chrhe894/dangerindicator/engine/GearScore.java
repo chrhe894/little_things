@@ -54,15 +54,22 @@ public final class GearScore {
 		}
 	}
 
-	/** The average of the four armor pieces, from 0 to 1. Missing pieces count as empty slots. */
+	/** Weights of helmet, chestplate, leggings and boots, from the armor points of iron armor in the game (2, 6, 5, 2). */
+	private static final double[] PIECE_WEIGHT = {2.0, 6.0, 5.0, 2.0};
+	private static final double WEIGHT_SUM = 15.0;
+
+	/**
+	 * The weighted average of the four armor pieces (helmet, chestplate, leggings, boots), from 0 to 1. The chestplate counts
+	 * most, as in the game. Missing pieces count as empty slots.
+	 */
 	public static double armorScore(ArmorPiece[] pieces) {
 		double sum = 0.0;
 		for (int i = 0; i < 4; i++) {
 			if (pieces != null && i < pieces.length && pieces[i] != null) {
-				sum += pieces[i].value();
+				sum += PIECE_WEIGHT[i] * pieces[i].value();
 			}
 		}
-		return sum / 4.0;
+		return sum / WEIGHT_SUM;
 	}
 
 	/**

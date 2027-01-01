@@ -243,6 +243,32 @@ function potionBag() {
 	return img;
 }
 
+function cardAlbums() {
+	const img = blank();
+	background(img, [62, 104, 70], [24, 46, 30], 5);
+	const RED = [176, 40, 40], RED_D = [108, 20, 20], RED_L = [214, 80, 70];
+	const PAGES = [240, 232, 212], PAGE_LINE = [198, 188, 166];
+	const GOLD = [236, 190, 66], GOLD_D = [168, 120, 30];
+	const PAPER = [246, 238, 216], GREEN_EDGE = [60, 140, 52], GREEN_D = [28, 76, 26];
+	// The album: a red book with page edges on the right and a golden card on the cover.
+	fill(img, rect(5, 6, 19, 27), (x, y) => (x < 8 ? RED_D : y < 7 ? RED_L : RED));
+	fill(img, rect(20, 7, 21, 27), (x, y) => (y % 2 === 0 ? PAGE_LINE : PAGES));
+	fill(img, rect(10, 11, 16, 20), GOLD);
+	fill(img, rect(11, 12, 15, 19), GOLD_D);
+	fill(img, rect(11.5, 12.5, 14.5, 18.5), PAPER);
+	// A card leaning against the album, with a green edge and a small apple.
+	const card = (x, y) => {
+		const u = (x - 22) * Math.cos(0.25) + (y - 17) * Math.sin(0.25);
+		const v = -(x - 22) * Math.sin(0.25) + (y - 17) * Math.cos(0.25);
+		return [u, v];
+	};
+	fill(img, (x, y) => { const [u, v] = card(x, y); return Math.abs(u) <= 5.5 && Math.abs(v) <= 8; }, GREEN_D);
+	fill(img, (x, y) => { const [u, v] = card(x, y); return Math.abs(u) <= 4.6 && Math.abs(v) <= 7.1; }, GREEN_EDGE);
+	fill(img, (x, y) => { const [u, v] = card(x, y); return Math.abs(u) <= 3.6 && Math.abs(v) <= 6.1; }, PAPER);
+	fill(img, (x, y) => { const [u, v] = card(x, y); return Math.hypot(u, v) <= 2.4; }, [204, 44, 44]);
+	fill(img, (x, y) => { const [u, v] = card(x, y); return Math.hypot(u + 0.8, v + 0.9) <= 0.8; }, [250, 150, 140]);
+	return img;
+}
 // ---- Output ----------------------------------------------------------------
 
 const ROOT = path.join(__dirname, '..');
@@ -250,6 +276,7 @@ const ICONS = {
 	nordicberries: nordicBerries,
 	quietpets: quietPets,
 	potionbag: potionBag,
+	cardalbums: cardAlbums,
 };
 
 for (const [mod, draw] of Object.entries(ICONS)) {

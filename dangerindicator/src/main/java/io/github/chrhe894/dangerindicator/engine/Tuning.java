@@ -36,6 +36,17 @@ final class Tuning {
 	/** The most that good light can remove, with no dark place left within 20 blocks. */
 	static final double LIGHT_PROTECTION = 0.6;
 
+	/** What a closed base removes of the risk from mobs that walk, when it is fully lit inside. */
+	static final double CLOSED_BASE_PROTECTION = 0.9;
+
+	/** A closed base open to the sky lets spiders and phantoms in, at night: this at full open sky. */
+	static final double OPEN_ROOF_RISK = 25.0;
+	/** The open share is multiplied by this before the cap of 1, so a 3 by 3 hole in a small house is clearly seen. */
+	static final double OPEN_ROOF_GAIN = 4.0;
+	/** Each dark ledge above the player adds this, up to the cap. */
+	static final double DARK_LEDGE_RISK = 6.0;
+	static final double DARK_LEDGE_CAP = 35.0;
+
 	/** The mob weights (3 to 6) are multiplied by this to give a risk from 0 to 100. */
 	static final double MOB_SCALE = 8.0;
 	static final double MOB_CAP = 80.0;

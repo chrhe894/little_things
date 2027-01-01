@@ -73,11 +73,6 @@ public final class CardGiver {
 			if (card != null) {
 				carried.add(card);
 			}
-			// The cards in a carried album are lost with it.
-			AlbumContents contents = stack.get(ModComponents.ALBUM_CONTENTS);
-			if (contents != null) {
-				carried.addAll(contents.ids());
-			}
 		}
 		if (!carried.isEmpty()) {
 			CardRecords.set(player, CardRecords.get(player).withLost(carried));

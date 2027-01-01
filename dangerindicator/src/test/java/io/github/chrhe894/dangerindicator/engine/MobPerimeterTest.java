@@ -93,4 +93,87 @@ class MobPerimeterTest {
 		assertEquals(15.0, risk(hit, "hurt"), 1e-9);
 		assertTrue(hit.danger() > calm);
 	}
+
+	@Test
+	void closedLitBaseStopsWalkingMobsButNotSpidersOrPhantoms() {
+		WorldSnapshot s = new WorldSnapshot();
+		s.mobs = List.of(new Sighting("zombie", 5.0, false), new Sighting("spider", 5.0, false), new Sighting("phantom", 5.0, false));
+		double open = risk(DangerEngine.compute(s), "mobs");
+		double otherOpen = risk(DangerEngine.compute(s), "mobs_other");
+		s.baseClosed = true;
+		s.baseDarkShare = 0.0;
+		assertEquals(open * 0.1, risk(DangerEngine.compute(s), "mobs"), 1e-6);
+		assertEquals(otherOpen, risk(DangerEngine.compute(s), "mobs_other"), 1e-9);
+	}
+
+	@Test
+	void closedButDarkBaseDoesNotHelp() {
+		WorldSnapshot s = new WorldSnapshot();
+		s.mobs = List.of(new Sighting("zombie", 5.0, false));
+		double open = risk(DangerEngine.compute(s), "mobs");
+		s.baseClosed = true;
+		s.baseDarkShare = 1.0;
+		assertEquals(open, risk(DangerEngine.compute(s), "mobs"), 1e-9);
+	}
+
+	@Test
+	void litSurroundingsOfTheHomeHelpOnlyNearIt() {
+		WorldSnapshot s = new WorldSnapshot();
+		s.mobs = List.of(new Sighting("zombie", 5.0, false));
+		s.homeDarkShare = 0.0;
+		double far = risk(DangerEngine.compute(s), "mobs");
+		s.nearHome = true;
+		double near = risk(DangerEngine.compute(s), "mobs");
+		assertEquals(far * 0.4, near, 1e-6);
+		s.homeDarkShare = 1.0;
+		assertEquals(far, risk(DangerEngine.compute(s), "mobs"), 1e-9);
+	}
+
+@Test
+void litClosedBaseLowersTheNightBackground() {
+WorldSnapshot s = new WorldSnapshot();
+s.place = Place.SURFACE_NIGHT;
+double open = risk(DangerEngine.compute(s), "background");
+s.darkShare = 0.0;
+double lit = risk(DangerEngine.compute(s), "background");
+assertEquals(open * 0.4, lit, 1e-9);
+s.baseClosed = true;
+s.baseDarkShare = 0.0;
+assertEquals(open * 0.1, risk(DangerEngine.compute(s), "background"), 1e-9);
+}
+
+@Test
+void netherBackgroundIsNotLoweredByLight() {
+WorldSnapshot s = new WorldSnapshot();
+s.place = Place.NETHER;
+double dark = risk(DangerEngine.compute(s), "background");
+s.darkShare = 0.0;
+assertEquals(dark, risk(DangerEngine.compute(s), "background"), 1e-9);
+}
+
+	@Test
+	void holeInTheRoofOfAClosedBaseAtNight() {
+		WorldSnapshot s = new WorldSnapshot();
+		s.place = Place.SURFACE_NIGHT;
+		s.baseClosed = true;
+		s.baseDarkShare = 0.0;
+		assertEquals(0.0, risk(DangerEngine.compute(s), "open_roof"), 1e-9);
+		s.baseOpenSky = 0.1;
+		assertEquals(10.0, risk(DangerEngine.compute(s), "open_roof"), 1e-9);
+		s.baseOpenSky = 0.5;
+		assertEquals(25.0, risk(DangerEngine.compute(s), "open_roof"), 1e-9);
+		s.place = Place.SURFACE_DAY;
+		assertEquals(0.0, risk(DangerEngine.compute(s), "open_roof"), 1e-9);
+	}
+
+	@Test
+	void darkLedgesAboveAddUpToACap() {
+		WorldSnapshot s = new WorldSnapshot();
+		s.darkLedgesAbove = 2;
+		assertEquals(12.0, risk(DangerEngine.compute(s), "dark_above"), 1e-9);
+		s.darkLedgesAbove = 20;
+		assertEquals(35.0, risk(DangerEngine.compute(s), "dark_above"), 1e-9);
+		s.darkLedgesAbove = 0;
+		assertEquals(0.0, risk(DangerEngine.compute(s), "dark_above"), 1e-9);
+	}
 }

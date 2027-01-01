@@ -52,6 +52,18 @@ public final class WorldSnapshot {
 	 * everything around is lit. The default is 1: no help from light.
 	 */
 	public double darkShare = 1.0;
+	/** The player is within 32 blocks of the home. */
+	public boolean nearHome;
+	/** The dark share around the home, like {@link #darkShare}. Used only when {@link #nearHome} is true. */
+	public double homeDarkShare = 1.0;
+	/** The walkable area around the player is closed: ground mobs cannot walk in. */
+	public boolean baseClosed;
+	/** The dark share inside the closed area. */
+	public double baseDarkShare = 1.0;
+	/** The share of the closed area that is open to the sky (a hole in the roof, a courtyard). */
+	public double baseOpenSky;
+	/** Dark ledges above the player in a cave or a ravine, where a mob can spawn and drop down. */
+	public int darkLedgesAbove;
 	/** A solid block a few blocks above the player. */
 	public boolean roofAbove;
 	/** The hostile mobs the player can see or that are very near. */

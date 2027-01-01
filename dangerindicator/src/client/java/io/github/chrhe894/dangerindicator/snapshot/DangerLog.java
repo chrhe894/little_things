@@ -47,9 +47,9 @@ public final class DangerLog {
 			.collect(Collectors.joining(" "));
 		DangerIndicatorClient.LOGGER.info(String.format(
 			Locale.ROOT,
-			"[danger] t=%d danger=%d place=%s hp=%.1f/%.0f food=%d hurt=%.2f dark=%.2f fall=%.0f light=%d/%d mobs=[%s] %s",
+			"[danger] t=%d danger=%d place=%s hp=%.1f/%.0f food=%d hurt=%.2f dark=%.2f fall=%.0f light=%d/%d ledges=%d home=%s closed=%s mobs=[%s] %s",
 			gameTime, Math.round(result.danger()), s.place, s.health + s.absorption, s.maxHealth, s.food,
-			s.recentHurt, s.darkShare, s.fallExposure, s.skyLight, s.blockLight, mobs, factors
+			s.recentHurt, s.darkShare, s.fallExposure, s.skyLight, s.blockLight, s.darkLedgesAbove, s.nearHome ? String.format(Locale.ROOT, "near(%.2f)", s.homeDarkShare) : "far", s.baseClosed ? String.format(Locale.ROOT, "yes(dark %.2f sky %.2f)", s.baseDarkShare, s.baseOpenSky) : "no", mobs, factors
 		));
 	}
 }

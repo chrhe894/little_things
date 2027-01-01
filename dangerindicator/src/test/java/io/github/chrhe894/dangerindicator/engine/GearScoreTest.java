@@ -37,7 +37,7 @@ class GearScoreTest {
 	@Test
 	void emptySlotsCountAsZero() {
 		ArmorPiece[] pieces = {new ArmorPiece(Material.IRON, 0), ArmorPiece.EMPTY, ArmorPiece.EMPTY, ArmorPiece.EMPTY};
-		assertEquals(0.45 / 4.0, GearScore.armorScore(pieces), 1e-9);
+		assertEquals(0.45 * 2.0 / 15.0, GearScore.armorScore(pieces), 1e-9);
 	}
 
 	@Test
@@ -82,5 +82,18 @@ class GearScoreTest {
 		assertEquals(0.9, Protection.combine(0.8, 0.8, 0.8), 1e-9);
 		assertEquals(0.28, Protection.combine(0.2, 0.1), 1e-9);
 		assertEquals(0.0, Protection.combine(), 1e-9);
+	}
+
+	@Test
+	void chestplateCountsMostAndHelmetLeast() {
+		ArmorPiece iron = new ArmorPiece(Material.IRON, 0);
+		ArmorPiece e = ArmorPiece.EMPTY;
+		double helmet = GearScore.armorScore(new ArmorPiece[] {iron, e, e, e});
+		double chest = GearScore.armorScore(new ArmorPiece[] {e, iron, e, e});
+		double legs = GearScore.armorScore(new ArmorPiece[] {e, e, iron, e});
+		double boots = GearScore.armorScore(new ArmorPiece[] {e, e, e, iron});
+		assertTrue(chest > legs && legs > helmet);
+		assertEquals(helmet, boots, 1e-9);
+		assertEquals(0.45, helmet + chest + legs + boots, 1e-9);
 	}
 }

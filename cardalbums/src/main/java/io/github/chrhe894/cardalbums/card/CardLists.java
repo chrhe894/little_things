@@ -64,7 +64,8 @@ public final class CardLists {
 		if (mobs == null) {
 			List<MobEntry> list = new ArrayList<>();
 			for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
-				if (SpawnEggItem.byId(type).isEmpty()) {
+				// Only real spawn eggs: boats, minecarts and armor stands also carry the entity they place.
+				if (SpawnEggItem.byId(type).filter(egg -> egg.value() instanceof SpawnEggItem).isEmpty()) {
 					continue;
 				}
 				Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
