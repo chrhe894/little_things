@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "cardalbums:bestiary",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:red_dye",
+    "minecraft:bone"
+  ],
+  "result": {
+    "id": "cardalbums:bestiary"
+  }
+}

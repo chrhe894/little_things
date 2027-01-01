@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "cardalbums",
+	"version": "${version}",
+	"name": "Card Albums",
+	"description": "Collect a card for every kind of mob you kill and every food you eat, and keep them in book-like albums: the Bestiary and the Pantry.",
+	"authors": [
+		"Christer Hellberg"
+	],
+	"contact": {
+		"sources": "https://github.com/chrhe894/little_things"
+	},
+	"license": "MIT",
+	"icon": "assets/cardalbums/icon.png",
+	"environment": "*",
+	"mixins": [
+		"cardalbums.mixins.json"
+	],
+	"entrypoints": {
+		"main": [
+			"io.github.chrhe894.cardalbums.CardAlbums"
+		],
+		"client": [
+			"io.github.chrhe894.cardalbums.client.CardAlbumsClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

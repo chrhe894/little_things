@@ -1,0 +1,2077 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "cardalbums:card",
+    "cases": [
+      {
+        "when": "bestiary/minecraft:allay",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/allay_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:armadillo",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/armadillo_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:axolotl",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/axolotl_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:bat",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/bat_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:bee",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/bee_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:blaze",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/blaze_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:bogged",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/bogged_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:breeze",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/breeze_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:camel",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/camel_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:camel_husk",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/camel_husk_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:cat",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/cat_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:cave_spider",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/cave_spider_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:chicken",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/chicken_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:cod",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/cod_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:copper_golem",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/copper_golem_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:cow",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/cow_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:creaking",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/creaking_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:creeper",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/creeper_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:dolphin",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/dolphin_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:donkey",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/donkey_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:drowned",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/drowned_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:elder_guardian",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/elder_guardian_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:ender_dragon",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/ender_dragon_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:enderman",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/enderman_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:endermite",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/endermite_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:evoker",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/evoker_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:fox",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/fox_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:frog",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/frog_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:frostbite",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/frostbite_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:ghast",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/ghast_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:glow_squid",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/glow_squid_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:goat",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/goat_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:guardian",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/guardian_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:happy_ghast",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/happy_ghast_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:hoglin",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/hoglin_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:horse",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/horse_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:husk",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/husk_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:iron_golem",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/iron_golem_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:llama",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/llama_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:magma_cube",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/magma_cube_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:mooshroom",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/mooshroom_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:mule",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/mule_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:nautilus",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/nautilus_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:ocelot",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/ocelot_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:panda",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/panda_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:parched",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/parched_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:parrot",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/parrot_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:phantom",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/phantom_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:pig",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/pig_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:piglin",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/piglin_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:piglin_brute",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/piglin_brute_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:pillager",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/pillager_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:polar_bear",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/polar_bear_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:pufferfish",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/pufferfish_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:rabbit",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/rabbit_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:ravager",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/ravager_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:salmon",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/salmon_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:sheep",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/sheep_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:shulker",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/shulker_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:silverfish",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/silverfish_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:skeleton",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/skeleton_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:skeleton_horse",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/skeleton_horse_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:slime",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/slime_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:sniffer",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/sniffer_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:snow_golem",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/snow_golem_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:spider",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/spider_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:squid",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/squid_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:stray",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/stray_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:strider",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/strider_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:sulfur_cube",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/sulfur_cube_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:tadpole",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/tadpole_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:trader_llama",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/trader_llama_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:tropical_fish",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/tropical_fish_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:turtle",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/turtle_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:vex",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/vex_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:villager",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/villager_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:vindicator",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/vindicator_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:wandering_trader",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/wandering_trader_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:warden",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/warden_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:witch",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/witch_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:wither",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/wither_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:wither_skeleton",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/wither_skeleton_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:wolf",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/wolf_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:zoglin",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/zoglin_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:zombie",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/zombie_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:zombie_horse",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/zombie_horse_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:zombie_nautilus",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/zombie_nautilus_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:zombie_villager",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/zombie_villager_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "bestiary/minecraft:zombified_piglin",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_bestiary"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/zombified_piglin_spawn_egg"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:apple",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/apple"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:mushroom_stew",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/mushroom_stew"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:bread",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/bread"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:porkchop",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/porkchop"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:cooked_porkchop",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/cooked_porkchop"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:golden_apple",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/golden_apple"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:enchanted_golden_apple",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/enchanted_golden_apple"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:cod",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/cod"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:salmon",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/salmon"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:tropical_fish",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/tropical_fish"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:pufferfish",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/pufferfish"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:cooked_cod",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/cooked_cod"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:cooked_salmon",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/cooked_salmon"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:cookie",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/cookie"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:melon_slice",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/melon_slice"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:beef",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/beef"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:cooked_beef",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/cooked_beef"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:chicken",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/chicken"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:cooked_chicken",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/cooked_chicken"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:rotten_flesh",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/rotten_flesh"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:spider_eye",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/spider_eye"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:carrot",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/carrot"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:potato",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/potato"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:baked_potato",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/baked_potato"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:poisonous_potato",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/poisonous_potato"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:golden_carrot",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/golden_carrot"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:pumpkin_pie",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/pumpkin_pie"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:rabbit",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/rabbit"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:cooked_rabbit",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/cooked_rabbit"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:rabbit_stew",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/rabbit_stew"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:mutton",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/mutton"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:cooked_mutton",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/cooked_mutton"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:chorus_fruit",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/chorus_fruit"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:beetroot",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/beetroot"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:beetroot_soup",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/beetroot_soup"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:dried_kelp",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/dried_kelp"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:suspicious_stew",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/suspicious_stew"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:sweet_berries",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/sweet_berries"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:honey_bottle",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/honey_bottle"
+            }
+          ]
+        }
+      },
+      {
+        "when": "pantry/minecraft:glow_berries",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "cardalbums:item/card_pantry"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/glow_berries"
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "cardalbums:item/card_bestiary"
+    }
+  }
+}
